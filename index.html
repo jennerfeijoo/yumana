@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yumana - Redescubre el Placer Natural</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Darker Grotesque -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Configuración de Tailwind para usar los colores y fuentes de Yumana -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'yumana-dark-green': '#103012',
+                        'yumana-aqua': '#26AD68',
+                        'yumana-lime': '#F1F117',
+                        'yumana-purple': '#7174B5',
+                        'yumana-brown': '#9F4711',
+                        'yumana-orange': '#F68918',
+                    },
+                    fontFamily: {
+                        'sans': ['Darker Grotesque', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados adicionales */
+        body {
+            font-family: 'Darker Grotesque', sans-serif;
+        }
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .bg-gradient-yumana {
+            background-image: linear-gradient(to right, #26AD68, #F1F117);
+        }
+    </style>
+</head>
+<body class="bg-white text-yumana-dark-green antialiased">
+
+    <!-- ========== HEADER ========== -->
+    <header class="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-sm border-b border-gray-200">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a class="flex-none text-2xl font-bold text-yumana-dark-green" href="#" aria-label="Yumana">
+                    <div class="flex items-center space-x-2">
+                        <svg class="w-8 h-8 text-yumana-aqua" viewBox="0 0 100 100" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M50 35C45 35 40 40 40 45C40 50 45 55 50 55C55 55 60 50 60 45C60 40 55 35 50 35ZM50 0L35 15V30H15L0 50L15 70H35V85L50 100L65 85V70H85L100 50L85 30H65V15L50 0Z"/>
+                        </svg>
+                        <span class="font-extrabold text-3xl tracking-tight">yumana</span>
+                    </div>
+                </a>
+                
+                <!-- Navegación y CTA -->
+                <div class="flex items-center space-x-4">
+                    <div class="hidden md:flex items-center space-x-6">
+                        <a href="#filosofia" class="font-semibold text-gray-600 hover:text-yumana-aqua transition-colors">Filosofía</a>
+                        <a href="#producto" class="font-semibold text-gray-600 hover:text-yumana-aqua transition-colors">Producto</a>
+                        <a href="#comunidad" class="font-semibold text-gray-600 hover:text-yumana-aqua transition-colors">Comunidad</a>
+                        <a href="#faq" class="font-semibold text-gray-600 hover:text-yumana-aqua transition-colors">Preguntas</a>
+                    </div>
+                    <a href="#" class="px-5 py-2 text-yumana-dark-green font-bold bg-yumana-lime rounded-full hover:bg-opacity-90 transition-all transform hover:scale-105">
+                        Comprar
+                    </a>
+                    <button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-gray-600 hover:text-yumana-aqua hover:bg-gray-100">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        <!-- Menú Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <a href="#filosofia" class="block py-2 px-4 text-sm text-gray-600 hover:bg-gray-50">Filosofía</a>
+            <a href="#producto" class="block py-2 px-4 text-sm text-gray-600 hover:bg-gray-50">Producto</a>
+            <a href="#comunidad" class="block py-2 px-4 text-sm text-gray-600 hover:bg-gray-50">Comunidad</a>
+            <a href="#faq" class="block py-2 px-4 text-sm text-gray-600 hover:bg-gray-50">Preguntas</a>
+        </div>
+    </header>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main>
+
+        <!-- ========== HERO SECTION ========== -->
+        <section class="relative bg-yumana-dark-green text-white overflow-hidden">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32 lg:py-40 text-center">
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter leading-tight">
+                    Cada cuerpo es un <span class="text-gradient bg-gradient-yumana">paisaje.</span>
+                </h1>
+                <p class="mt-6 max-w-2xl mx-auto text-lg md:text-xl text-gray-300">
+                    Yumana es el gentil tacto de la naturaleza. Una nueva forma de autodescubrimiento para reaprender el placer y el contacto con nuestrxs cuerpxs.
+                </p>
+                <div class="mt-10">
+                    <a href="#producto" class="inline-block px-8 py-4 text-yumana-dark-green font-bold bg-yumana-lime rounded-full hover:bg-opacity-90 transition-all transform hover:scale-105">
+                        Explorar lubricante
+                    </a>
+                </div>
+            </div>
+             <!-- Elemento gráfico decorativo -->
+            <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+                 <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="a" patternUnits="userSpaceOnUse" width="40" height="40" patternTransform="scale(2) rotate(45)"><rect x="0" y="0" width="100%" height="100%" fill="none"/><path d="M11 6a5 5 0 01-5 5 5 5 0 01-5-5 5 5 0 015-5 5 5 0 015 5" stroke="#F1F117" stroke-width="1" fill="none"/></pattern></defs><rect width="800%" height="800%" transform="translate(0,0)" fill="url(#a)"/></svg>
+            </div>
+        </section>
+
+        <!-- ========== FILOSOFÍA SECTION ========== -->
+        <section id="filosofia" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="order-2 md:order-1">
+                        <h2 class="text-sm font-bold uppercase text-yumana-aqua tracking-widest">Nuestra Misión</h2>
+                        <p class="mt-3 text-3xl md:text-4xl font-extrabold text-yumana-dark-green tracking-tight">
+                            Vincular el respeto por la naturaleza hacia el respeto de nuestro placer.
+                        </p>
+                        <p class="mt-6 text-lg text-gray-600 leading-relaxed">
+                           Nuestra sexualidad es parte de la naturaleza. Un reflejo de vida y exploración. Hay que cuidarla como un jardín, nuestra propia selva. Queremos desaprender lo que el mundo externo nos dicta y volver a escucharnos, a sentir lo que nos gusta, a dejar que nuestro paisaje aflore.
+                        </p>
+                         <p class="mt-4 text-lg text-gray-600 leading-relaxed">
+                           Con Yumana, nos adentramos en el juego y la intimidad de una sexualidad sin prejuicios, porque lo importante es redescubrirnos.
+                        </p>
+                    </div>
+                    <div class="order-1 md:order-2">
+                        <img src="https://images.unsplash.com/photo-1594102203123-6e3a697b9193?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb&w=600" 
+                             alt="Piel y naturaleza" class="rounded-2xl shadow-2xl object-cover w-full h-full aspect-square">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== PRODUCTO SECTION ========== -->
+        <section id="producto" class="py-16 md:py-24 bg-gray-50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <h2 class="text-sm font-bold uppercase text-yumana-aqua tracking-widest">El cuidado es placer</h2>
+                    <p class="mt-3 text-3xl md:text-4xl font-extrabold text-yumana-dark-green tracking-tight">
+                        Lubricante Natural con CBD
+                    </p>
+                    <p class="mt-4 max-w-2xl mx-auto text-lg text-gray-600">
+                        Una fórmula diseñada para el autodescubrimiento, el juego y la intimidad. Refrescante, viva y en armonía con tu cuerpo.
+                    </p>
+                </div>
+                
+                <div class="mt-12 grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                         <img src="https://i.imgur.com/k2p8bC7.png" alt="Botella de lubricante Yumana" class="mx-auto max-w-sm w-full drop-shadow-2xl">
+                    </div>
+                    <div>
+                        <ul class="space-y-6">
+                            <li class="flex items-start">
+                                <div class="flex-shrink-0">
+                                    <div class="flex items-center justify-center h-10 w-10 rounded-full bg-yumana-aqua text-white">
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                                    </div>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 class="text-xl font-bold">A Base de Plantas</h3>
+                                    <p class="mt-1 text-gray-600">Ingredientes naturales que cuidan tu piel y respetan el pH de tu cuerpo.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="flex-shrink-0">
+                                    <div class="flex items-center justify-center h-10 w-10 rounded-full bg-yumana-aqua text-white">
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.24a2 2 0 00-1.806.547a2 2 0 00-.547 1.806l.477 2.387a6 6 0 00.517 3.86l.158.318a6 6 0 00.517 3.86l2.387.477a2 2 0 001.806-.547a2 2 0 00.547-1.806l-.477-2.387a6 6 0 00-.517-3.86l-.158-.318a6 6 0 01-.517-3.86l-2.387-.477a2 2 0 01.547-1.806zM12 12a2 2 0 100-4 2 2 0 000 4z"></path></svg>
+                                    </div>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 class="text-xl font-bold">Infusionado con CBD</h3>
+                                    <p class="mt-1 text-gray-600">Con 1000mg de CBD para potenciar la relajación, el confort y el disfrute.</p>
+                                </div>
+                            </li>
+                             <li class="flex items-start">
+                                <div class="flex-shrink-0">
+                                    <div class="flex items-center justify-center h-10 w-10 rounded-full bg-yumana-aqua text-white">
+                                       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                                    </div>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 class="text-xl font-bold">Ético y Consciente</h3>
+                                    <p class="mt-1 text-gray-600">Producido localmente, libre de crueldad animal y en empaques responsables.</p>
+                                </div>
+                            </li>
+                        </ul>
+                        <div class="mt-10">
+                            <a href="#" class="inline-block w-full text-center px-8 py-4 text-white font-bold bg-yumana-dark-green rounded-full hover:bg-gray-800 transition-all transform hover:scale-105">
+                                Comprar ahora - $35.00
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== COMUNIDAD SECTION ========== -->
+        <section id="comunidad" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                 <div class="text-center">
+                    <h2 class="text-sm font-bold uppercase text-yumana-aqua tracking-widest">Únete a la conversación</h2>
+                    <p class="mt-3 text-3xl md:text-4xl font-extrabold text-yumana-dark-green tracking-tight">
+                        Exploramos juntxs
+                    </p>
+                    <p class="mt-4 max-w-2xl mx-auto text-lg text-gray-600">
+                        Creamos espacios para hablar sin tabúes, aprender y compartir experiencias sobre sexualidad, placer y bienestar.
+                    </p>
+                </div>
+
+                <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Taller Card -->
+                    <div class="group block bg-gray-50 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300">
+                        <div class="relative h-56">
+                            <img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb&w=600" alt="Taller de bienestar">
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs font-bold uppercase text-yumana-purple">Taller Online</span>
+                            <h3 class="mt-2 text-xl font-bold">Mitos de la Lubricación</h3>
+                            <p class="mt-2 text-gray-600">Un espacio seguro para preguntar y aprender todo lo que no te atrevías a decir.</p>
+                            <span class="mt-4 inline-block font-bold text-yumana-aqua group-hover:underline">Ver Próximas Fechas →</span>
+                        </div>
+                    </div>
+
+                    <!-- Blog Card -->
+                    <div class="group block bg-gray-50 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300">
+                        <div class="relative h-56">
+                            <img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1516962322815-5c50b86a12b1?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb&w=600" alt="Artículos de blog">
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs font-bold uppercase text-yumana-orange">Nuestro Blog</span>
+                            <h3 class="mt-2 text-xl font-bold">El Placer como Cuidado</h3>
+                            <p class="mt-2 text-gray-600">Lee nuestros artículos sobre cómo reconectar con tu cuerpo y tu placer.</p>
+                            <span class="mt-4 inline-block font-bold text-yumana-aqua group-hover:underline">Leer Artículos →</span>
+                        </div>
+                    </div>
+
+                    <!-- Instagram Card -->
+                    <div class="group block bg-gray-50 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300">
+                        <div class="relative h-56">
+                            <img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb&w=600" alt="Redes Sociales">
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs font-bold uppercase text-yumana-brown">En Redes</span>
+                            <h3 class="mt-2 text-xl font-bold">#EnrédateConYumana</h3>
+                            <p class="mt-2 text-gray-600">Síguenos en Instagram para contenido diario, tips y conversaciones honestas.</p>
+                            <span class="mt-4 inline-block font-bold text-yumana-aqua group-hover:underline">Seguir en Instagram →</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== FAQ SECTION ========== -->
+        <section id="faq" class="py-16 md:py-24 bg-gray-50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto">
+                    <div class="text-center">
+                        <h2 class="text-3xl md:text-4xl font-extrabold text-yumana-dark-green tracking-tight">
+                            Preguntas Frecuentes
+                        </h2>
+                        <p class="mt-4 text-lg text-gray-600">
+                           Resolvemos algunas de tus dudas. Si tienes más preguntas, no dudes en contactarnos.
+                        </p>
+                    </div>
+                    <div class="mt-12 space-y-4">
+                        <details class="group bg-white p-6 rounded-lg shadow-sm" open>
+                            <summary class="flex justify-between items-center font-bold cursor-pointer">
+                                ¿Qué efectos tiene el CBD en un lubricante?
+                                <span class="ml-4 transition-transform duration-200 group-open:rotate-180">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                </span>
+                            </summary>
+                            <p class="mt-4 text-gray-600 leading-relaxed">
+                                El CBD (cannabidiol) es conocido por sus propiedades relajantes y antiinflamatorias. Aplicado tópicamente, puede ayudar a relajar los músculos, aumentar el flujo sanguíneo y disminuir la incomodidad, lo que puede llevar a una experiencia más placentera y confortable. Nuestro producto no contiene THC, por lo que no tiene efectos psicoactivos.
+                            </p>
+                        </details>
+                        <details class="group bg-white p-6 rounded-lg shadow-sm">
+                            <summary class="flex justify-between items-center font-bold cursor-pointer">
+                                ¿Es seguro usarlo con condones y juguetes?
+                                <span class="ml-4 transition-transform duration-200 group-open:rotate-180">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                </span>
+                            </summary>
+                            <p class="mt-4 text-gray-600 leading-relaxed">
+                                Sí. Nuestro lubricante es a base de agua, lo que lo hace completamente seguro para usar con condones de látex y poliuretano, así como con juguetes de silicona y otros materiales. Siempre recomendamos hacer una prueba en una pequeña área del juguete si tienes dudas.
+                            </p>
+                        </details>
+                        <details class="group bg-white p-6 rounded-lg shadow-sm">
+                            <summary class="flex justify-between items-center font-bold cursor-pointer">
+                                ¿Cuáles son los ingredientes principales?
+                                <span class="ml-4 transition-transform duration-200 group-open:rotate-180">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                </span>
+                            </summary>
+                            <p class="mt-4 text-gray-600 leading-relaxed">
+                                Nos enorgullece nuestra fórmula limpia y natural. Los ingredientes clave incluyen agua purificada, glicerina vegetal, extracto de cáñamo de amplio espectro (CBD) y conservantes naturales. Es vegano, libre de parabenos y fragancias artificiales.
+                            </p>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="bg-yumana-dark-green text-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Logo e info -->
+                <div>
+                    <a class="flex-none text-2xl font-bold" href="#" aria-label="Yumana">
+                        <div class="flex items-center space-x-2">
+                             <svg class="w-8 h-8 text-yumana-aqua" viewBox="0 0 100 100" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M50 35C45 35 40 40 40 45C40 50 45 55 50 55C55 55 60 50 60 45C60 40 55 35 50 35ZM50 0L35 15V30H15L0 50L15 70H35V85L50 100L65 85V70H85L100 50L85 30H65V15L50 0Z"/>
+                            </svg>
+                            <span class="font-extrabold text-3xl tracking-tight text-white">yumana</span>
+                        </div>
+                    </a>
+                    <p class="mt-4 text-gray-400">Reaprendamos el placer y el contacto con nuestrxs cuerpxs.</p>
+                     <p class="mt-2 text-xs text-gray-500">Hecho con cariño en Quito, Ecuador.</p>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h4 class="font-bold tracking-wider uppercase text-gray-300">Explora</h4>
+                    <ul class="mt-4 space-y-2">
+                        <li><a href="#filosofia" class="text-gray-400 hover:text-white transition-colors">Filosofía</a></li>
+                        <li><a href="#producto" class="text-gray-400 hover:text-white transition-colors">Producto</a></li>
+                        <li><a href="#comunidad" class="text-gray-400 hover:text-white transition-colors">Comunidad</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Blog</a></li>
+                    </ul>
+                </div>
+
+                <!-- Social -->
+                 <div>
+                    <h4 class="font-bold tracking-wider uppercase text-gray-300">Síguenos</h4>
+                     <div class="mt-4 flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><span class="sr-only">Instagram</span><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.024.06 1.378.06 3.808s-.012 2.784-.06 3.808c-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.024.048-1.378.06-3.808.06s-2.784-.012-3.808-.06c-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.048-1.024-.06-1.378-.06-3.808s.012-2.784.06-3.808c.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 016.08 2.525c.636-.247 1.363-.416 2.427-.465C9.53 2.013 9.884 2 12.315 2zm-1.163 1.943c-2.43 0-2.758.01-3.728.058-1.054.048-1.65.203-2.144.39a3.023 3.023 0 00-1.24 1.24c-.187.494-.342 1.09-.39 2.144-.048.97-.058 1.299-.058 3.728s.01 2.758.058 3.728c.048 1.054.203 1.65.39 2.144a3.023 3.023 0 001.24 1.24c.494.187 1.09.342 2.144.39.97.048 1.299.058 3.728.058s2.758-.01 3.728-.058c1.054-.048 1.65-.203 2.144-.39a3.023 3.023 0 001.24-1.24c.187-.494.342-1.09.39-2.144.048-.97.058-1.299.058-3.728s-.01-2.758-.058-3.728c-.048-1.054-.203-1.65-.39-2.144a3.023 3.023 0 00-1.24-1.24c-.494-.187-1.09-.342-2.144-.39-.97-.048-1.299-.058-3.728-.058zm0 2.943a4.113 4.113 0 100 8.226 4.113 4.113 0 000-8.226zm0 6.278a2.165 2.165 0 110-4.33 2.165 2.165 0 010 4.33zm4.992-6.52a1.2 1.2 0 100-2.4 1.2 1.2 0 000 2.4z" clip-rule="evenodd"/></svg></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><span class="sr-only">TikTok</span><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.1 1.58-2.91 2.34-4.89 2.11-1.81-.21-3.41-1.1-4.44-2.62-1.12-1.64-1.5-3.6-1.2-5.41.12-1.07.43-2.12.92-3.09 1.5-3.01 4.74-4.96 8.29-4.81.05.47.1 1.09.12 1.74.01.5-.03 1-.05 1.49-.18-1.36-.88-2.47-1.9-3.26-1.45-1.12-3.34-1.25-4.93-.33-.35.2-.68.42-1.02.63-.03-1.92.01-3.84-.02-5.75.09-1.23.51-2.41 1.2-3.44C10.89.84 11.69.29 12.525.02z"/></svg></a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 border-t border-gray-700 pt-8 text-center">
+                <p class="text-sm text-gray-500">&copy; 2025 Yumana. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        // Lógica para el menú móvil
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Cerrar menú móvil al hacer clic en un enlace
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+
+</body>
+</html>
