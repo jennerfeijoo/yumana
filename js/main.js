@@ -65,10 +65,19 @@
     setOptionalText("[data-delivery-text]", "[data-delivery-wrap]", product.deliveryText);
     setOptionalText("[data-payment-text]", "[data-payment-wrap]", product.paymentText);
 
+    const purchaseNote = document.querySelector("[data-purchase-note]");
+    if (purchaseNote) {
+        const commercialDetailsComplete = Boolean(
+            product.shippingText && product.deliveryText && product.paymentText
+        );
+        purchaseNote.hidden = commercialDetailsComplete;
+    }
+
     const patentCard = document.querySelector("[data-patent-card]");
     if (patentCard) {
         if (product.patentText && String(product.patentText).trim()) {
             setText("[data-patent-text]", product.patentText);
+            patentCard.hidden = false;
         } else {
             patentCard.hidden = true;
         }
@@ -214,9 +223,28 @@
         reviewsSection.hidden = reviewsContainer.children.length === 0;
     }
 
+    const resolveAvailability = (value) => {
+        const availabilityValues = {
+            InStock: "https://schema.org/InStock",
+            OutOfStock: "https://schema.org/OutOfStock",
+            PreOrder: "https://schema.org/PreOrder",
+            BackOrder: "https://schema.org/BackOrder",
+            Discontinued: "https://schema.org/Discontinued"
+        };
+
+        if (availabilityValues[value]) {
+            return availabilityValues[value];
+        }
+
+        if (typeof value === "string" && /^https:\/\/schema\.org\//i.test(value)) {
+            return value;
+        }
+
+        return "";
+    };
+
     const addStructuredData = () => {
         const organization = {
-            "@context": "https://schema.org",
             "@type": "Organization",
             name: "Yumana",
             description: "Proyecto ecuatoriano de bienestar íntimo inspirado en la naturaleza, el cuidado y el autoconocimiento."
@@ -245,13 +273,19 @@
             }
 
             if (formattedPrice && product.purchaseUrl) {
-                productData.offers = {
+                const offer = {
                     "@type": "Offer",
                     price: Number(product.price),
                     priceCurrency: product.currency || "USD",
-                    url: product.purchaseUrl,
-                    availability: "https://schema.org/InStock"
+                    url: product.purchaseUrl
                 };
+
+                const availability = resolveAvailability(product.availability);
+                if (availability) {
+                    offer.availability = availability;
+                }
+
+                productData.offers = offer;
             }
 
             graph.push(productData);
