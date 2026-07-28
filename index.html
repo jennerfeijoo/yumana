@@ -50,7 +50,7 @@
                 <a href="#uso">Cómo usar</a>
                 <a href="#historia">Nuestra historia</a>
                 <a href="#preguntas">Preguntas</a>
-                <a class="nav-purchase" href="#comprar" data-purchase-link data-track="nav_purchase">Comprar</a>
+                <a class="nav-purchase" href="#lista-espera" data-track="nav_waitlist">Unirme a la lista</a>
             </div>
         </nav>
     </header>
@@ -66,7 +66,7 @@
                         Yumana transforma el cuidado íntimo cotidiano en un ritual cercano y libre de prejuicios. Una propuesta nacida en Ecuador para cuidar y habitar tu cuerpo a tu manera.
                     </p>
                     <div class="hero__actions">
-                        <a class="button button--lime" href="#comprar" data-purchase-link data-track="hero_purchase">Comprar Yumana</a>
+                        <a class="button button--lime" href="#lista-espera" data-track="hero_waitlist">Quiero ser de los primeros</a>
                         <a class="text-link text-link--light" href="#diferencia">Qué lo hace diferente <span aria-hidden="true">→</span></a>
                     </div>
                     <ul class="hero__proof" aria-label="Datos principales de Yumana">
@@ -158,7 +158,7 @@
                         </article>
                     </div>
 
-                    <a class="inline-cta" href="#comprar">Ver precio y comprar <span aria-hidden="true">→</span></a>
+                    <a class="inline-cta" href="#lista-espera">Unirme a la lista de espera <span aria-hidden="true">→</span></a>
                 </div>
             </div>
         </section>
@@ -247,7 +247,8 @@
             </div>
         </section>
 
-        <section class="section purchase" id="comprar" aria-labelledby="purchase-title">
+        <!-- Sección de Lista de Espera (nueva) -->
+        <section class="section purchase" id="lista-espera" aria-labelledby="waitlist-title">
             <div class="shell purchase-card">
                 <div class="purchase-card__visual">
                     <div class="media-slot media-slot--purchase" data-media-slot="product">
@@ -261,33 +262,14 @@
 
                 <div class="purchase-card__content">
                     <p class="eyebrow eyebrow--light">El cuidado es placer</p>
-                    <h2 id="purchase-title" data-product-name>Gel de higiene íntima a base de agua con cannabis</h2>
+                    <h2 id="waitlist-title">Únete al paisaje</h2>
                     <p class="purchase-card__description">
-                        Una propuesta de bienestar íntimo desarrollada en Ecuador para acompañar el cuidado de cada paisaje.
+                        Nuestro gel de higiene íntima aún se encuentra en proceso de autorización sanitaria. 
+                        Sé de las primeras personas en recibir la información completa cuando obtengamos la aprobación de ARCSA.
                     </p>
 
-                    <div class="purchase-card__meta">
-                        <strong data-product-price>$35.00</strong>
-                        <span data-product-volume-wrap hidden><span data-product-volume></span> por unidad</span>
-                    </div>
-
-                    <dl class="commerce-details">
-                        <div data-shipping-wrap hidden>
-                            <dt>Envíos</dt>
-                            <dd data-shipping-text></dd>
-                        </div>
-                        <div data-delivery-wrap hidden>
-                            <dt>Entrega</dt>
-                            <dd data-delivery-text></dd>
-                        </div>
-                        <div data-payment-wrap hidden>
-                            <dt>Pago</dt>
-                            <dd data-payment-text></dd>
-                        </div>
-                    </dl>
-
-                    <a class="button button--lime button--wide" href="#comprar" data-purchase-link data-track="purchase_card">Comprar ahora</a>
-                    <p class="purchase-note" data-purchase-note>La disponibilidad, las formas de pago y las condiciones de entrega se confirman en el canal de compra.</p>
+                    <a class="button button--lime button--wide" href="#" data-track="waitlist_cta">Quiero ser de los primeros</a>
+                    <p class="purchase-note">Te mantendremos informado con transparencia y respeto a tu privacidad.</p>
                 </div>
             </div>
         </section>
@@ -314,16 +296,6 @@
             </div>
         </section>
 
-        <section class="section reviews" data-reviews-section hidden aria-labelledby="reviews-title">
-            <div class="shell">
-                <div class="section-heading section-heading--center">
-                    <p class="eyebrow">Experiencias</p>
-                    <h2 id="reviews-title">Lo que dicen quienes han probado Yumana.</h2>
-                </div>
-                <div class="reviews-grid" data-reviews></div>
-            </div>
-        </section>
-
         <section class="section faq" id="preguntas" aria-labelledby="faq-title">
             <div class="shell faq-grid">
                 <div>
@@ -344,6 +316,10 @@
                     <details>
                         <summary>¿Es un medicamento o tratamiento?</summary>
                         <p>No. Es un producto de higiene íntima y no sustituye la valoración, el diagnóstico ni el tratamiento indicados por un profesional de salud.</p>
+                    </details>
+                    <details>
+                        <summary>¿Cuándo estará disponible?</summary>
+                        <p>Está en proceso de autorización sanitaria ante ARCSA. Publicaremos la información completa y abriremos la compra tan pronto como recibamos la aprobación.</p>
                     </details>
                     <details>
                         <summary>¿Cómo debo utilizarlo?</summary>
@@ -401,12 +377,9 @@
         </div>
     </footer>
 
+    <!-- Botón móvil cambiado a lista de espera -->
     <div class="mobile-purchase" data-mobile-purchase>
-        <div>
-            <small data-product-volume-wrap hidden><span data-product-volume></span></small>
-            <strong data-product-price>$35.00</strong>
-        </div>
-        <a class="button button--lime" href="#comprar" data-purchase-link data-track="mobile_sticky_purchase">Comprar</a>
+        <a class="button button--lime" href="#lista-espera" data-track="mobile_waitlist">Unirme a la lista</a>
     </div>
 </body>
 </html>
