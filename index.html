@@ -3,32 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Yumana es un proyecto ecuatoriano de bienestar íntimo inspirado en la naturaleza, el cuidado y el autoconocimiento.">
-    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Yumana: bienestar íntimo inspirado en la naturaleza. Conoce nuestro gel de higiene íntima a base de agua con cannabis.">
     <meta name="theme-color" content="#103012">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_EC">
     <meta property="og:title" content="Yumana | Cada cuerpo es un paisaje">
-    <meta property="og:description" content="Bienestar íntimo, naturaleza y autoconocimiento. Nuestro primer producto se encuentra en proceso de aprobación sanitaria.">
+    <meta property="og:description" content="El cuidado es placer. Descubre el gel de higiene íntima Yumana a base de agua con cannabis.">
     <title>Yumana | Cada cuerpo es un paisaje</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/site-config.js"></script>
     <script src="js/main.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-    <div class="regulatory-banner" role="status">
-        <div class="shell regulatory-banner__inner">
-            <span class="status-dot" aria-hidden="true"></span>
-            <p>Producto en proceso de aprobación sanitaria. Aún no disponible para la venta.</p>
-        </div>
-    </div>
-
-    <header class="site-header" data-header>
+    <header class="site-header">
         <nav class="shell navigation" aria-label="Navegación principal">
             <a class="brand" href="#inicio" aria-label="Yumana, ir al inicio">
                 <img src="https://i.imgur.com/AEj59kS.png" alt="Yumana" width="160" height="48">
@@ -48,10 +41,12 @@
             </button>
 
             <div class="main-menu" id="main-menu" data-menu>
-                <a href="#filosofia">Filosofía</a>
                 <a href="#producto">Producto</a>
-                <a href="#principios">Principios</a>
+                <a href="#experiencia">Experiencia</a>
+                <a href="#filosofia">Filosofía</a>
+                <a href="#uso">Cómo usar</a>
                 <a href="#preguntas">Preguntas</a>
+                <a class="nav-purchase" href="#comprar" data-purchase-link>Comprar</a>
             </div>
         </nav>
     </header>
@@ -59,152 +54,222 @@
     <main id="contenido">
         <section class="hero" id="inicio" aria-labelledby="hero-title">
             <div class="hero__pattern" aria-hidden="true"></div>
-            <div class="shell hero__content">
-                <p class="eyebrow eyebrow--light">Bienestar íntimo · Quito, Ecuador</p>
-                <h1 id="hero-title">Cada cuerpo es un <em>paisaje.</em></h1>
-                <p class="hero__summary">
-                    Yumana es el gentil tacto de la naturaleza. Un proyecto de bienestar íntimo para reaprender el placer y el contacto con nuestrxs cuerpxs desde el cuidado, la conversación y el autoconocimiento.
-                </p>
-                <div class="hero__actions">
-                    <a class="button button--lime" href="#producto">Conocer el proyecto</a>
-                    <a class="text-link text-link--light" href="#filosofia">Explorar nuestra filosofía <span aria-hidden="true">→</span></a>
+            <div class="shell hero__grid">
+                <div class="hero__content">
+                    <p class="eyebrow eyebrow--light">Bienestar íntimo · Hecho en Ecuador</p>
+                    <h1 id="hero-title">Cada cuerpo es un <em>paisaje.</em></h1>
+                    <p class="hero__summary">
+                        Redescubre el cuidado íntimo desde la naturaleza, la escucha y el placer de sentirte bien en tu propio cuerpo.
+                    </p>
+                    <div class="hero__actions">
+                        <a class="button button--lime" href="#comprar">Conocer Yumana</a>
+                        <a class="text-link text-link--light" href="#filosofia">Nuestra filosofía <span aria-hidden="true">→</span></a>
+                    </div>
+                </div>
+
+                <div class="hero-product" aria-label="Presentación visual del gel íntimo Yumana">
+                    <div class="hero-product__halo" aria-hidden="true"></div>
+                    <div class="product-bottle" aria-hidden="true">
+                        <span class="product-bottle__cap"></span>
+                        <span class="product-bottle__brand">yumana</span>
+                        <span class="product-bottle__name">gel íntimo</span>
+                        <span class="product-bottle__line"></span>
+                        <span class="product-bottle__mark">✦</span>
+                    </div>
+                    <p class="hero-product__caption">El cuidado es placer.</p>
                 </div>
             </div>
-            <div class="hero__landscape" aria-hidden="true">
-                <span class="landscape-shape landscape-shape--one"></span>
-                <span class="landscape-shape landscape-shape--two"></span>
-                <span class="landscape-shape landscape-shape--three"></span>
-                <span class="landscape-line landscape-line--one"></span>
-                <span class="landscape-line landscape-line--two"></span>
+        </section>
+
+        <section class="feature-strip" aria-label="Características principales">
+            <div class="shell feature-strip__grid">
+                <article>
+                    <span>01</span>
+                    <strong>A base de agua</strong>
+                </article>
+                <article>
+                    <span>02</span>
+                    <strong>Con cannabis</strong>
+                </article>
+                <article>
+                    <span>03</span>
+                    <strong>Higiene íntima</strong>
+                </article>
+                <article>
+                    <span>04</span>
+                    <strong>Hecho en Ecuador</strong>
+                </article>
+            </div>
+        </section>
+
+        <section class="section product-section" id="producto" aria-labelledby="product-title">
+            <div class="shell product-layout">
+                <div class="product-art" aria-hidden="true">
+                    <div class="product-art__shape product-art__shape--lime"></div>
+                    <div class="product-art__shape product-art__shape--purple"></div>
+                    <div class="product-art__shape product-art__shape--orange"></div>
+                    <div class="product-art__line"></div>
+                </div>
+
+                <div class="product-copy">
+                    <p class="eyebrow">Nuestro primer producto</p>
+                    <h2 id="product-title" data-product-name>Gel de higiene íntima a base de agua con cannabis</h2>
+                    <p class="lead">
+                        Una propuesta de cuidado íntimo que une una fórmula a base de agua con la identidad botánica y sensorial de Yumana.
+                    </p>
+                    <div class="product-points">
+                        <article>
+                            <h3>Cuidado cotidiano</h3>
+                            <p>Pensado para integrarse de manera sencilla a tu rutina de higiene íntima.</p>
+                        </article>
+                        <article>
+                            <h3>Una experiencia propia</h3>
+                            <p>Sin imponer una forma única de sentir, explorar o relacionarte con tu cuerpo.</p>
+                        </article>
+                        <article>
+                            <h3>Información clara</h3>
+                            <p>La etiqueta reúne las indicaciones, precauciones y composición aplicables al producto.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section experience" id="experiencia" aria-labelledby="experience-title">
+            <div class="shell">
+                <div class="section-heading section-heading--center">
+                    <p class="eyebrow eyebrow--light">La experiencia Yumana</p>
+                    <h2 id="experience-title">Húmedo, cálido y lleno de vida.</h2>
+                    <p>
+                        Queremos que el cuidado íntimo se sienta cercano, natural y libre de prejuicios.
+                    </p>
+                </div>
+
+                <div class="experience-grid">
+                    <article class="experience-card experience-card--aqua">
+                        <span aria-hidden="true">⌁</span>
+                        <h3>Refrescante</h3>
+                        <p>Una identidad inspirada en el agua, los ríos y la sensación de volver a escucharte.</p>
+                    </article>
+                    <article class="experience-card experience-card--purple">
+                        <span aria-hidden="true">✦</span>
+                        <h3>Íntima</h3>
+                        <p>Diseñada alrededor del cuidado personal, la confianza y el respeto por cada cuerpo.</p>
+                    </article>
+                    <article class="experience-card experience-card--orange">
+                        <span aria-hidden="true">↝</span>
+                        <h3>Honesta</h3>
+                        <p>Con una comunicación directa que diferencia el bienestar, la higiene y las promesas terapéuticas.</p>
+                    </article>
+                </div>
             </div>
         </section>
 
         <section class="section philosophy" id="filosofia" aria-labelledby="philosophy-title">
-            <div class="shell split-layout">
+            <div class="shell philosophy-grid">
                 <div>
-                    <p class="eyebrow">Nuestra misión</p>
+                    <p class="eyebrow">Nuestra filosofía</p>
                     <h2 id="philosophy-title">Vincular el respeto por la naturaleza con el respeto por nuestro placer.</h2>
                 </div>
                 <div class="prose">
                     <p>
-                        Nuestra sexualidad es parte de la naturaleza: un reflejo de vida y exploración. Cada paisaje necesita cuidado, cariño y atención propios.
+                        Nuestra sexualidad es parte de la naturaleza: un reflejo de vida, transformación y exploración. Cada paisaje necesita cuidado, cariño y atención propios.
                     </p>
                     <p>
-                        Yumana propone dejar de lado los tabúes, escuchar lo que sentimos y reconocer que no existe una única forma de habitar el cuerpo, el placer o la intimidad.
+                        Yumana nace para dejar de lado los tabúes, volver a escucharnos y reconocer que no existe una única forma correcta de habitar el cuerpo o la intimidad.
                     </p>
-                </div>
-            </div>
-
-            <div class="shell manifesto-grid" aria-label="Ideas centrales de Yumana">
-                <article class="manifesto-card manifesto-card--green">
-                    <span class="manifesto-card__number">01</span>
-                    <h3>El cuidado es placer</h3>
-                    <p>Cuidarnos también es prestar atención a nuestros límites, ritmos y formas de sentir.</p>
-                </article>
-                <article class="manifesto-card manifesto-card--purple">
-                    <span class="manifesto-card__number">02</span>
-                    <h3>Nuestra sexualidad es única</h3>
-                    <p>Cada persona recorre un paisaje distinto. No hay una experiencia universal que debamos imitar.</p>
-                </article>
-                <article class="manifesto-card manifesto-card--orange">
-                    <span class="manifesto-card__number">03</span>
-                    <h3>La naturaleza nos guía</h3>
-                    <p>Nos inspira su diversidad, su capacidad de transformarse y su manera de crecer a ritmos propios.</p>
-                </article>
-            </div>
-        </section>
-
-        <section class="section product" id="producto" aria-labelledby="product-title">
-            <div class="shell product__grid">
-                <div class="product__visual" aria-hidden="true">
-                    <div class="botanical-frame">
-                        <span class="botanical-frame__label">YUMANA</span>
-                        <span class="botanical-frame__river"></span>
-                        <span class="botanical-frame__seed botanical-frame__seed--one"></span>
-                        <span class="botanical-frame__seed botanical-frame__seed--two"></span>
-                        <span class="botanical-frame__seed botanical-frame__seed--three"></span>
-                    </div>
-                </div>
-
-                <div class="product__content">
-                    <p class="eyebrow">Nuestro primer producto</p>
-                    <h2 id="product-title">Gel de higiene íntima a base de agua con cannabis</h2>
-                    <p class="product__lead">
-                        El producto se encuentra actualmente en proceso de aprobación para su comercialización en Ecuador.
-                    </p>
-
-                    <div class="notice-card">
-                        <h3>Información preliminar</h3>
-                        <p>
-                            La denominación, composición, instrucciones, advertencias, presentación y demás información comercial definitiva se publicarán cuando concluya el procedimiento de aprobación sanitaria.
-                        </p>
-                    </div>
-
-                    <ul class="check-list" aria-label="Compromisos de publicación">
-                        <li>Sin precio ni preventa mientras el producto no esté autorizado.</li>
-                        <li>Sin afirmaciones terapéuticas o beneficios no aprobados.</li>
-                        <li>Información final alineada con el expediente y la etiqueta autorizada.</li>
-                    </ul>
+                    <blockquote>Reaprendamos el placer y el contacto con nuestrxs cuerpxs.</blockquote>
                 </div>
             </div>
         </section>
 
-        <section class="section principles" id="principios" aria-labelledby="principles-title">
+        <section class="section use-section" id="uso" aria-labelledby="use-title">
             <div class="shell">
                 <div class="section-heading">
-                    <p class="eyebrow eyebrow--light">Cómo construimos Yumana</p>
-                    <h2 id="principles-title">Una marca cálida, honesta y personal.</h2>
-                    <p>
-                        Queremos crear una conversación cercana sobre bienestar íntimo sin convertir el cuerpo en una promesa comercial ni presentar información preliminar como un hecho definitivo.
-                    </p>
+                    <p class="eyebrow">Cómo usar Yumana</p>
+                    <h2 id="use-title">Un ritual sencillo de cuidado íntimo.</h2>
+                    <p class="use-intro">Sigue siempre las indicaciones específicas incluidas en la etiqueta del producto.</p>
                 </div>
 
-                <div class="principles-grid">
-                    <article>
-                        <span aria-hidden="true">✦</span>
-                        <h3>Comunicación clara</h3>
-                        <p>Distinguimos la filosofía de marca de la información técnica y regulatoria del producto.</p>
-                    </article>
-                    <article>
-                        <span aria-hidden="true">↝</span>
-                        <h3>Cuidado responsable</h3>
-                        <p>Publicaremos únicamente los usos, advertencias y características respaldados por la documentación final.</p>
-                    </article>
-                    <article>
-                        <span aria-hidden="true">⌁</span>
-                        <h3>Exploración sin prejuicios</h3>
-                        <p>Defendemos una conversación inclusiva que respete los ritmos, experiencias y decisiones de cada persona.</p>
-                    </article>
+                <ol class="steps">
+                    <li>
+                        <span>01</span>
+                        <div>
+                            <h3>Lee la etiqueta</h3>
+                            <p>Revisa el modo de uso, las precauciones y las condiciones de conservación antes de aplicarlo.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>02</span>
+                        <div>
+                            <h3>Incorpóralo a tu rutina</h3>
+                            <p>Utiliza la cantidad y frecuencia indicadas para la higiene íntima.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>03</span>
+                        <div>
+                            <h3>Escucha tu cuerpo</h3>
+                            <p>Suspende el uso y consulta a un profesional si observas una reacción no esperada.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="section purchase" id="comprar" aria-labelledby="purchase-title">
+            <div class="shell purchase-card">
+                <div class="purchase-card__visual" aria-hidden="true">
+                    <div class="mini-bottle">
+                        <span>yumana</span>
+                        <small>gel íntimo</small>
+                    </div>
+                </div>
+
+                <div class="purchase-card__content">
+                    <p class="eyebrow eyebrow--light">El cuidado es placer</p>
+                    <h2 id="purchase-title" data-product-name>Gel de higiene íntima a base de agua con cannabis</h2>
+                    <p class="purchase-card__description">
+                        Una propuesta de bienestar íntimo creada en Ecuador para acompañar el cuidado de cada paisaje.
+                    </p>
+                    <div class="purchase-card__meta">
+                        <strong data-product-price>$35.00</strong>
+                        <span>Precio en dólares estadounidenses</span>
+                    </div>
+                    <a class="button button--lime button--wide" href="#comprar" data-purchase-link>Comprar ahora</a>
+                    <p class="purchase-note">El enlace de compra, disponibilidad, envío y condiciones comerciales se administran desde la configuración del sitio.</p>
                 </div>
             </div>
         </section>
 
         <section class="section faq" id="preguntas" aria-labelledby="faq-title">
-            <div class="shell faq__grid">
+            <div class="shell faq-grid">
                 <div>
                     <p class="eyebrow">Preguntas frecuentes</p>
-                    <h2 id="faq-title">Lo que podemos confirmar por ahora.</h2>
-                    <p class="faq__intro">
-                        Esta página se actualizará cuando exista información definitiva para el lanzamiento.
-                    </p>
+                    <h2 id="faq-title">Conoce mejor Yumana.</h2>
+                    <p class="faq-intro">Las instrucciones y precauciones de la etiqueta tienen prioridad sobre la información general de esta página.</p>
                 </div>
 
                 <div class="accordion">
                     <details open>
-                        <summary>¿El producto ya se puede comprar?</summary>
-                        <p>No. Todavía se encuentra en proceso de aprobación sanitaria y Yumana no está realizando ventas ni preventas desde esta página.</p>
+                        <summary>¿Qué es el gel íntimo Yumana?</summary>
+                        <p>Es un gel de higiene íntima a base de agua con cannabis, desarrollado como el primer producto de bienestar íntimo de Yumana.</p>
                     </details>
                     <details>
-                        <summary>¿Cuál es el producto que Yumana está desarrollando?</summary>
-                        <p>Un gel de higiene íntima a base de agua con cannabis. La información final se publicará conforme a la aprobación y documentación aplicables.</p>
+                        <summary>¿Es un medicamento o tratamiento?</summary>
+                        <p>No se presenta como tratamiento médico. La página evita atribuirle propiedades para prevenir, diagnosticar, aliviar o tratar enfermedades.</p>
                     </details>
                     <details>
-                        <summary>¿Por qué aún no se muestran ingredientes, beneficios o instrucciones?</summary>
-                        <p>Porque esos elementos deben coincidir con la formulación, la etiqueta y las condiciones definitivas del producto. No publicaremos afirmaciones preliminares como información confirmada.</p>
+                        <summary>¿Cómo debo utilizarlo?</summary>
+                        <p>Utilízalo exclusivamente de acuerdo con el modo de uso y las precauciones que consten en la etiqueta del envase.</p>
                     </details>
                     <details>
-                        <summary>¿La web recoge datos personales?</summary>
-                        <p>En esta versión informativa no existen formularios, cuentas de usuario, compras ni sistemas de suscripción.</p>
+                        <summary>¿Dónde se fabrica?</summary>
+                        <p>Yumana es un proyecto desarrollado en Quito, Ecuador.</p>
+                    </details>
+                    <details>
+                        <summary>¿Dónde puedo comprarlo?</summary>
+                        <p>El botón de compra dirige al canal comercial definido por Yumana para disponibilidad, pago y entrega.</p>
                     </details>
                 </div>
             </div>
@@ -212,7 +277,7 @@
     </main>
 
     <footer class="site-footer">
-        <div class="shell site-footer__grid">
+        <div class="shell footer-grid">
             <div>
                 <a class="brand brand--footer" href="#inicio" aria-label="Yumana, volver al inicio">
                     <img src="https://i.imgur.com/AEj59kS.png" alt="Yumana" width="160" height="48">
@@ -221,18 +286,23 @@
             </div>
 
             <nav aria-label="Navegación del pie de página">
-                <a href="#filosofia">Filosofía</a>
                 <a href="#producto">Producto</a>
-                <a href="#principios">Principios</a>
+                <a href="#experiencia">Experiencia</a>
+                <a href="#filosofia">Filosofía</a>
+                <a href="#uso">Cómo usar</a>
                 <a href="#preguntas">Preguntas</a>
             </nav>
 
-            <div class="site-footer__status">
-                <strong>Estado del proyecto</strong>
-                <p>Sitio informativo previo al lanzamiento. Producto no disponible para la venta.</p>
+            <div class="footer-links">
+                <a href="#" data-instagram-link hidden>Instagram</a>
+                <a href="#" data-tiktok-link hidden>TikTok</a>
+                <a href="#" data-privacy-link hidden>Privacidad</a>
+                <a href="#" data-terms-link hidden>Términos</a>
+                <a href="#" data-shipping-link hidden>Envíos y devoluciones</a>
             </div>
         </div>
-        <div class="shell site-footer__bottom">
+
+        <div class="shell footer-bottom">
             <p>© <span data-current-year>2026</span> Yumana. Quito, Ecuador.</p>
             <p>Cada cuerpo es un paisaje.</p>
         </div>
