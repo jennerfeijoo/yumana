@@ -31,7 +31,7 @@ window.YUMANA_SITE_CONFIG = {
     },
     legal: {
         privacyUrl: "",
-        termsUrl: "",
+        termsUrl: "terminos.html",
         shippingUrl: ""
     },
     reviews: []
