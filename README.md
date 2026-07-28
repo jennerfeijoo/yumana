@@ -1,29 +1,48 @@
 # Yumana
 
-Sitio institucional previo al lanzamiento de Yumana, proyecto ecuatoriano de bienestar íntimo.
+Sitio web de lanzamiento de Yumana, proyecto ecuatoriano de bienestar íntimo.
 
-## Estado actual
+## Producto principal
 
-El primer producto —un gel de higiene íntima a base de agua con cannabis— se encuentra en proceso de aprobación sanitaria y no está disponible para la venta.
+Gel de higiene íntima a base de agua con cannabis.
 
-Por esta razón, el sitio:
-
-- no muestra precios, compra ni preventa;
-- no publica afirmaciones terapéuticas;
-- no presenta como definitivos ingredientes, usos, advertencias o compatibilidades pendientes de aprobación;
-- permanece fuera de la indexación mediante `noindex` y `robots.txt`.
+La página está diseñada como una experiencia comercial completa: presentación de marca, producto, características, filosofía, modo de uso, sección de compra, preguntas frecuentes y enlaces legales configurables.
 
 ## Estructura
 
-- `index.html`: contenido y estructura semántica.
+- `index.html`: estructura semántica y contenido público.
 - `css/style.css`: diseño responsive basado en el manual interno de marca.
-- `js/main.js`: menú móvil accesible y año dinámico.
-- `robots.txt`: bloqueo temporal de rastreo.
+- `js/site-config.js`: precio, moneda, enlace de compra, redes y páginas legales.
+- `js/main.js`: aplicación de la configuración, navegación móvil accesible y año dinámico.
+- `robots.txt`: configuración de rastreo.
+- `docs/launch-checklist.md`: datos que deben confirmarse antes de publicar.
 
-## Antes del lanzamiento
+## Configuración rápida
 
-1. Sustituir el aviso de trámite únicamente después de recibir la aprobación correspondiente.
-2. Verificar que la denominación, composición, instrucciones, advertencias y presentación coincidan con el expediente y la etiqueta autorizada.
-3. Añadir fotografías y recursos de marca al repositorio; evitar dependencias externas para recursos críticos.
-4. Incorporar información comercial, políticas y flujo de compra solo cuando el producto pueda venderse.
-5. Retirar `noindex` y actualizar `robots.txt` cuando la versión pública esté aprobada.
+Los datos que suelen cambiar cerca del lanzamiento están centralizados en `js/site-config.js`:
+
+```js
+window.YUMANA_SITE_CONFIG = {
+    product: {
+        name: "Gel de higiene íntima a base de agua con cannabis",
+        price: 35,
+        currency: "USD",
+        purchaseUrl: ""
+    },
+    social: {
+        instagramUrl: "",
+        tiktokUrl: ""
+    },
+    legal: {
+        privacyUrl: "",
+        termsUrl: "",
+        shippingUrl: ""
+    }
+};
+```
+
+Cuando una URL opcional está vacía, su enlace no se muestra. El botón de compra queda visualmente preparado y se activa al añadir `purchaseUrl`.
+
+## Recursos visuales
+
+El diseño actual utiliza una representación abstracta del producto realizada con CSS. Las fotografías finales pueden incorporarse posteriormente sin cambiar la arquitectura de contenido ni la experiencia comercial.
