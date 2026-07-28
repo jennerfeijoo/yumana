@@ -9,10 +9,11 @@ window.YUMANA_SITE_CONFIG = {
         currency: "USD",
         volume: "",
         purchaseUrl: "",
+        availability: "",
         shippingText: "",
         deliveryText: "",
         paymentText: "",
-        patentText: "Desarrollo con protección de propiedad intelectual en Ecuador.",
+        patentText: "",
         facts: []
     },
     images: {
