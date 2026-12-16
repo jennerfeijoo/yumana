@@ -1,38 +1,115 @@
-window.YUMANA_SITE_CONFIG = {
-    site: {
-        url: "",
-        locale: "es-EC"
+// Fuente pública. Nunca incluir secretos, expedientes ni datos de clientes.
+export const site = {
+  mode: 'demo',
+  base: '/yumana/',
+  productionOrigin: '',
+  indexable: false,
+  market: 'EC',
+  locale: 'es-EC',
+  currency: 'USD',
+  brand: 'Yumana',
+  slogan: 'Tu cuerpo es un paisaje.',
+  signature: 'Cuídalo como tal.',
+  description:
+    'Bienestar íntimo desde Ecuador. Descubre el gel de higiene íntima a base de agua con cannabis de Yumana y nuestra filosofía de cuidado sin prejuicios.',
+  message: 'Bienestar íntimo desde Ecuador',
+  logo: 'logo.png',
+  inverseLogo: 'white.png',
+  favicon: 'mark.png',
+  socialImage: 'social.jpg',
+  colors: { green: '#103012', lime: '#e1e117', paper: '#fbfbf4' },
+  hero: {
+    src: 'bosque.webp',
+    small: 'bosque-sm.webp',
+    mobile: 'rio-sm.webp',
+    alt: 'Envase conceptual de Yumana entre hojas y agua de río',
+  },
+  story: {
+    src: 'hoja.webp',
+    small: 'hoja-sm.webp',
+    alt: 'Una mano roza una hoja cubierta de gotas',
+  },
+  product: {
+    id: 'yumana-gel',
+    sku: null,
+    name: 'Gel de higiene íntima a base de agua con cannabis',
+    description:
+      'Nuestro primer gel de higiene íntima, desarrollado en Ecuador. Una fórmula a base de agua con cannabis para una manera personal de vivir el cuidado.',
+    category: 'Higiene íntima',
+    enabled: true,
+    volume: null,
+    priceCents: 3500,
+    priceConfirmed: false,
+    availability: 'unconfirmed',
+    stock: null,
+    weightGrams: null,
+    conceptual: true,
+    thumbnail: 'mini.webp',
+    images: [
+      {
+        src: 'agua.webp',
+        small: 'agua-sm.webp',
+        alt: 'Envase conceptual de Yumana sobre agua a la luz del sol',
+      },
+      {
+        src: 'rio.webp',
+        alt: 'Concepto del envase verde de Yumana en la orilla de un río',
+      },
+    ],
+    features: [
+      ['drop', 'A base de agua'],
+      ['leaf', 'Con cannabis'],
+      ['mountain', 'Desarrollado en Ecuador'],
+      ['heart', 'Cuidado sin prejuicios'],
+    ],
+    ingredients: [],
+    usage: {
+      indication: null,
+      area: null,
+      amount: null,
+      frequency: null,
+      application: null,
     },
-    product: {
-        name: "Gel de higiene íntima a base de agua con cannabis",
-        price: 35,
-        currency: "USD",
-        volume: "",
-        purchaseUrl: "",
-        availability: "",
-        shippingText: "",
-        deliveryText: "",
-        paymentText: "",
-        patentText: "",
-        facts: []
-    },
-    images: {
-        heroUrl: "",
-        productUrl: "",
-        socialUrl: ""
-    },
-    contact: {
-        url: "",
-        label: "Escríbenos"
-    },
-    social: {
-        instagramUrl: "",
-        tiktokUrl: ""
-    },
-    legal: {
-        privacyUrl: "",
-        termsUrl: "terminos.html",
-        shippingUrl: ""
-    },
-    reviews: []
+    precautions: [],
+    warnings: [],
+    storage: null,
+    manufacturer: null,
+    regulatory: { verified: false, publicCode: null, authorized: false },
+  },
+  contact: { email: '', whatsapp: '', social: { Instagram: '', TikTok: '' } },
+  seller: { name: '', taxId: '', address: '', privacyContact: '' },
+  legal: { approved: false, privacyReviewed: false },
+  commerce: { shipping: null, payments: [], taxBps: null, discountBps: null },
+  features: { articles: true, waitlist: true, reviews: true, analytics: true },
+  reviews: [],
+  analytics: { provider: null, consent: false },
+  // Parámetros ficticios. El precio de referencia tampoco está confirmado.
+  demo: {
+    available: true,
+    maxQty: 12,
+    scenario: 'approved',
+    paymentMethods: ['Tarjeta simulada', 'Transferencia simulada'],
+    shipping: [
+      {
+        id: 'standard',
+        name: 'Estándar',
+        cents: 350,
+        eta: '2 a 4 días',
+        zones: {},
+        excluded: [],
+        perExtra: 0,
+        perKg: 0,
+        freeFrom: null,
+      },
+      {
+        id: 'express',
+        name: 'Prioritaria',
+        cents: 650,
+        eta: '1 a 2 días',
+        zones: {},
+        excluded: ['Galápagos'],
+      },
+      { id: 'pickup', name: 'Retiro en punto', cents: 0, enabled: false },
+    ],
+  },
 };

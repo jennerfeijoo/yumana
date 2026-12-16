@@ -1,0 +1,28 @@
+{
+  "name": "yumana",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/server.js --dev",
+    "build": "node scripts/build.js",
+    "preview": "node scripts/server.js",
+    "test": "node --test tests/*.test.js",
+    "test:e2e": "playwright test",
+    "lint": "eslint js src scripts tests playwright.config.js",
+    "check": "npm run lint && npm test && npm run build && npm run test:e2e",
+    "check:launch": "node scripts/launch.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3"
+  }
+}
