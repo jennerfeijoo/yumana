@@ -1,6 +1,6 @@
 # Revisión antes de abrir ventas
 
-La versión entregada es un piloto. El estado de la autorización sanitaria no está acreditado en este proyecto. Los textos legales son borradores y las tarifas, plazos, métodos, estados de inventario y precio pertenecen al simulador. Los datos de identificación comercial y contacto siguen vacíos.
+GitHub Pages sirve el piloto público sin ventas. Esta lista se refiere a la apertura comercial posterior. El estado de la autorización sanitaria no está acreditado en este proyecto. Los textos legales son borradores y las tarifas, plazos, métodos, estados de inventario y precio pertenecen al simulador. Los datos de identificación comercial y contacto siguen vacíos.
 
 ## Producto y marca
 

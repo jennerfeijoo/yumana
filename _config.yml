@@ -1,0 +1,21 @@
+# Pages sirve la instantánea del piloto desde main:/, sin herramientas de desarrollo.
+exclude:
+  - css
+  - js
+  - src
+  - scripts
+  - tests
+  - docs
+  - dist
+  - node_modules
+  - README.md
+  - Iniciar.cmd
+  - package.json
+  - package-lock.json
+  - playwright.config.js
+  - eslint.config.js
+  - .env.example
+  - .local
+  - .qa
+  - test-results
+  - playwright-report

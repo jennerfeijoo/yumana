@@ -20,7 +20,7 @@ npm ci
 npm run dev
 ```
 
-El servidor recompila al iniciar. Reinícialo tras cambiar configuración, contenido o código. Por defecto utiliza la ruta `/yumana/`. Ajusta `PORT` para otro puerto. Si Windows impide escribir archivos a través del intérprete de comandos, ejecuta `node scripts/server.js --dev` o define `$env:npm_config_script_shell='pwsh.exe'` en esa sesión de PowerShell 7. Esta copia de trabajo tiene el ajuste local en un .npmrc excluido de Git.
+El servidor recompila al iniciar. Reinícialo tras cambiar configuración, contenido o código. Por defecto utiliza la ruta `/yumana/`. Ajusta `PORT` para otro puerto. Si Windows impide escribir archivos a través del intérprete de comandos, ejecuta `node scripts/server.js --dev` o define `$env:npm_config_script_shell='pwsh.exe'` en esa sesión de PowerShell 7. El archivo .npmrc local de Windows no forma parte del repositorio.
 
 | Comando | Resultado |
 |---|---|
@@ -51,7 +51,7 @@ Para preparar el navegador, usa `npx playwright install chromium --only-shell`. 
 | demo | Simulador completo con precios y entrega ficticios. Fuera de indexación. |
 | live | Espacio reservado. La compilación queda informativa y sin ventas hasta implementar la validación privada. Ningún ajuste público habilita cobros. |
 
-La raíz del repositorio contiene las fuentes. **El directorio para alojamiento estático es dist**. Configura la ruta base según el alojamiento y comprueba la página 404 antes de integrar con GitHub Pages. No hay publicación automática. Mientras no exista dominio confirmado se omiten canonical, og:url y sitemap, y la imagen social usa ruta local. Solo una futura compilación institucional o de prelanzamiento con origen HTTPS aprobado e indexable activado producirá sitemap y enlaces absolutos para indexación. Las políticas en borrador permanecen fuera del mapa. La demo y live bloqueado nunca son indexables.
+**GitHub Pages publica automáticamente la raíz de main en [jennerfeijoo.github.io/yumana/](https://jennerfeijoo.github.io/yumana/).** Para actualizar la demostración, edita las fuentes, ejecuta `npm run check` y luego `npm run build:pages`. Revisa y versiona también los HTML, app.js, style.css y robots.txt generados en la raíz. El sitio reutiliza assets/ y excluye las fuentes y el panel mediante _config.yml. No edites a mano la instantánea. El comando de Pages solo admite el modo demo, con noindex y sin formularios remotos. Usa la URL de Pages en los metadatos de esta copia. Para otros alojamientos, `npm run build` genera dist y omite los enlaces absolutos si no se ha confirmado un dominio. Solo una futura compilación institucional o de prelanzamiento con origen HTTPS aprobado e indexable activado producirá sitemap y enlaces absolutos para indexación. Las políticas en borrador permanecen fuera del mapa. La demo y live bloqueado nunca son indexables.
 
 ## Revisión
 

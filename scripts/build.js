@@ -50,7 +50,7 @@ export async function generate(c, dir, dev = false) {
   });
   console.log(dir, c.mode, Object.keys(files).length, 'archivos + recursos');
 }
-export async function compile(dev = false) {
+export async function compile(dev = false, config = site) {
   const dir = dev
     ? process.argv.includes('--test')
       ? '.qa'
@@ -62,11 +62,11 @@ export async function compile(dev = false) {
   await fs.rm(dir, { recursive: true, force: true });
   await fs.mkdir(dir, { recursive: true });
   await fs.writeFile(dir + '/.yumana', '');
-  await generate(site, dir, dev);
-  if (dev && site.mode === 'demo')
+  await generate(config, dir, dev);
+  if (dev && config.mode === 'demo')
     for (const mode of ['institutional', 'prelaunch', 'live'])
       await generate(
-        { ...site, mode, indexable: false, base: site.base + mode + '/' },
+        { ...config, mode, indexable: false, base: config.base + mode + '/' },
         dir + '/' + mode,
         true,
       );

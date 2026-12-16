@@ -3,6 +3,7 @@ export const site = {
   mode: 'demo',
   base: '/yumana/',
   productionOrigin: '',
+  pagesOrigin: 'https://jennerfeijoo.github.io',
   indexable: false,
   market: 'EC',
   locale: 'es-EC',

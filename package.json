@@ -14,7 +14,8 @@
     "test:e2e": "playwright test",
     "lint": "eslint js src scripts tests playwright.config.js",
     "check": "npm run lint && npm test && npm run build && npm run test:e2e",
-    "check:launch": "node scripts/launch.js"
+    "check:launch": "node scripts/launch.js",
+    "build:pages": "node scripts/pages.js"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
