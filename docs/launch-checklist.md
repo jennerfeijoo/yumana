@@ -1,51 +1,26 @@
-# Lista de comprobación para el lanzamiento de Yumana
+# Revisión antes de abrir ventas
 
-La arquitectura, el diseño responsive y las secciones comerciales ya están construidos. Antes de hacer pública la web, solo deben confirmarse y sustituirse los datos específicos siguientes.
+La versión entregada es un piloto. El estado de la autorización sanitaria no está acreditado en este proyecto. Los textos legales son borradores y las tarifas, plazos, métodos, estados de inventario y precio pertenecen al simulador. Los datos de identificación comercial y contacto siguen vacíos.
 
-## Producto y etiqueta
+## Producto y marca
 
-- [ ] Denominación comercial definitiva.
-- [ ] Contenido nominal o volumen.
-- [ ] Lista de ingredientes en la nomenclatura aplicable.
-- [ ] Modo de uso definitivo.
-- [ ] Precauciones y advertencias.
-- [ ] Condiciones de almacenamiento.
-- [ ] Datos del titular, fabricante o responsable.
-- [ ] Número o código sanitario que deba mostrarse.
-- [ ] Fotografías definitivas del producto y empaque.
+- [ ] Verificar denominación final, categoría, composición e ingredientes, contenido nominal, indicaciones, zona, cantidad, frecuencia, advertencias, precauciones y conservación frente a la etiqueta vigente.
+- [ ] Acreditar por escrito autorización para la venta, responsable, fabricante y código sanitario publicable, cuando corresponda. Mantener expedientes y evidencia privados.
+- [ ] Revisar con el equipo regulatorio las menciones a cannabis y CBD. No deducir concentraciones, presencia o ausencia de THC, compatibilidades, usos ni beneficios a partir del manual, imágenes o historial.
+- [ ] Sustituir conceptos por fotografía aprobada en hero, galería, miniatura y tarjeta social. Actualizar alternativos y revisar recortes en móvil y escritorio.
+- [ ] Definir identificadores, peso logístico, precio en USD y tratamiento tributario. Conectar existencias reales y validar reservas y caducidad.
 
-## Venta
+## Operación en Ecuador
 
-- [ ] Precio final en `js/site-config.js`.
-- [ ] Enlace del checkout, WhatsApp o canal de compra en `purchaseUrl`.
-- [ ] Cobertura geográfica de entrega.
-- [ ] Costes y tiempos de envío.
-- [ ] Política de cambios, devoluciones y reembolsos.
-- [ ] Métodos de pago.
-- [ ] Confirmación de inventario inicial.
+- [ ] Confirmar vendedor, identificación tributaria, domicilio, privacidad, canal de soporte y canales oficiales. Sustituir los borradores de términos, compra, envíos, cambios, devoluciones, reembolsos y privacidad solo tras revisión profesional.
+- [ ] Revisar con asesoría local protección de datos, comercio electrónico, defensa del consumidor y clasificación aplicable al producto. Ver [marco normativo de la SPDP](https://www.spdp.gob.ec/marco-normativo/). Este material no certifica cumplimiento.
+- [ ] Confirmar cobertura, costos, retiro, plazos, proceso de reclamaciones, conciliación y entrega. Autorizar proveedor de pago para la empresa y esta categoría específica.
+- [ ] Definir consentimiento, conservación, gestión de derechos y baja. El formulario de espera real y los envíos comerciales deben esperar al servicio autorizado.
 
-## Marca y comunicación
+## Integración
 
-- [ ] Sustituir el logotipo externo de Imgur por un archivo alojado en el repositorio.
-- [ ] Incorporar fotografía principal y fotografías de detalle.
-- [ ] Confirmar las cuentas oficiales de Instagram y TikTok.
-- [ ] Verificar que cada afirmación comercial coincida con la documentación del producto.
-- [ ] Revisar ortografía y terminología en etiqueta, web y redes como un único sistema.
-
-## Legal y privacidad
-
-- [ ] Publicar política de privacidad.
-- [ ] Publicar términos y condiciones.
-- [ ] Publicar política de envíos y devoluciones.
-- [ ] Añadir aviso de cookies si se incorporan tecnologías que lo requieran.
-- [ ] Configurar datos de contacto, identidad del vendedor y canales de reclamación.
-
-## Técnica
-
-- [ ] Conectar dominio definitivo y HTTPS.
-- [ ] Añadir URL canónica y Open Graph definitivo.
-- [ ] Añadir favicon y fotografía social.
-- [ ] Crear `sitemap.xml` con el dominio final.
-- [ ] Comprobar el proceso de compra de principio a fin en móvil y escritorio.
-- [ ] Ejecutar una prueba de accesibilidad y rendimiento.
-- [ ] Comprobar enlaces, analítica y eventos de conversión.
+- [ ] Implementar y probar el [servidor privado](integraciones.md) en un entorno separado. Resolver permisos, sesiones, precios, inventario, impuestos, pedidos, notificaciones firmadas, deduplicación, restauración y monitoreo.
+- [ ] Sustituir los bloqueos fijos de `pending` por resultados privados verificados en el proceso de lanzamiento. Implementar cliente comercial separado del simulador. Configurar live por sí solo conserva el bloqueo.
+- [ ] Confirmar dominio, HTTPS, CSP, origen de servicios, cabeceras, rutas, caché y procedencia de recursos. Revisar metadatos y mapa en un entorno autorizado. Mantener privada la revisión.
+- [ ] Repetir las verificaciones técnicas, dispositivos reales y accesibilidad asistida. Aprobar con producto, operaciones y asesoría antes de publicar. No subir .local, .qa, credenciales, expedientes ni el repositorio completo al alojamiento.
+- [ ] Si se habilitan opiniones, documentar verificación, consentimiento, fecha, producto y mecanismo de retiro. Ninguna reseña de demostración se muestra al público.

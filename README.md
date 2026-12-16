@@ -1,48 +1,63 @@
-# Yumana
+# Yumana · piloto para Ecuador
 
-Sitio web de lanzamiento de Yumana, proyecto ecuatoriano de bienestar íntimo.
+La versión predeterminada es una tienda de demostración en español y USD. Las imágenes del envase son conceptuales. No acepta pedidos reales, captura tarjetas, conecta bases de datos ni envía correos o mensajes.
 
-## Producto principal
+## Probar en Windows
 
-Gel de higiene íntima a base de agua con cannabis.
+Abre **Iniciar.cmd** en la carpeta del proyecto. Requiere Node.js 22.13+ o 24 LTS y npm. Si faltan dependencias las instala desde el archivo de bloqueo. Abre [la tienda local](http://127.0.0.1:4173/yumana/). Mantén el servidor abierto mientras pruebas. Si ya está en ejecución, el iniciador reutiliza la instancia local.
 
-La página está diseñada como una experiencia comercial completa: presentación de marca, producto, características, filosofía, modo de uso, sección de compra, preguntas frecuentes y enlaces legales configurables.
+1. Abre **Producto**, cambia de foto y amplíala. Añade el gel y aumenta la cantidad a tres. El subtotal esperado es 105 USD.
+2. Pulsa **Continuar con la compra**, luego **Usar datos de ejemplo**. Elige entrega estándar en Pichincha. En el escenario inicial se suman 3,50 USD ficticios.
+3. Selecciona un método simulado y prueba un rechazo. Edita el pago, elige aprobación y confirma. El total de ejemplo será 108,50 USD. Usa **Seguir pedido** para avanzar por las etapas.
+4. Abre el [panel local](http://127.0.0.1:4173/yumana/panel.html) para variar precio, tarifa, disponibilidad y resultado del pago. **Aplicar y ver tienda** guarda los ajustes en la pestaña. **Simular pedido** usa los ajustes guardados y el resultado seleccionado. **Reiniciar demostración** elimina los datos de la prueba.
 
-## Estructura
+No introduzcas datos reales. El carrito se comparte entre pestañas del mismo origen. Los pedidos de demostración se guardan en la sesión de la pestaña. Los campos libres del checkout viven en memoria y se pierden al recargar la página. El botón Atrás dentro del proceso conserva los datos. No abras los HTML mediante file:// para probar el almacenamiento entre páginas.
 
-- `index.html`: estructura semántica y contenido público.
-- `css/style.css`: diseño responsive basado en el manual interno de marca.
-- `js/site-config.js`: precio, moneda, enlace de compra, redes y páginas legales.
-- `js/main.js`: aplicación de la configuración, navegación móvil accesible y año dinámico.
-- `robots.txt`: configuración de rastreo.
-- `docs/launch-checklist.md`: datos que deben confirmarse antes de publicar.
+## Desarrollo
 
-## Configuración rápida
-
-Los datos que suelen cambiar cerca del lanzamiento están centralizados en `js/site-config.js`:
-
-```js
-window.YUMANA_SITE_CONFIG = {
-    product: {
-        name: "Gel de higiene íntima a base de agua con cannabis",
-        price: 35,
-        currency: "USD",
-        purchaseUrl: ""
-    },
-    social: {
-        instagramUrl: "",
-        tiktokUrl: ""
-    },
-    legal: {
-        privacyUrl: "",
-        termsUrl: "",
-        shippingUrl: ""
-    }
-};
+```sh
+npm ci
+npm run dev
 ```
 
-Cuando una URL opcional está vacía, su enlace no se muestra. El botón de compra queda visualmente preparado y se activa al añadir `purchaseUrl`.
+El servidor recompila al iniciar. Reinícialo tras cambiar configuración, contenido o código. Por defecto utiliza la ruta `/yumana/`. Ajusta `PORT` para otro puerto. Si Windows impide escribir archivos a través del intérprete de comandos, ejecuta `node scripts/server.js --dev` o define `$env:npm_config_script_shell='pwsh.exe'` en esa sesión de PowerShell 7. Esta copia de trabajo tiene el ajuste local en un .npmrc excluido de Git.
 
-## Recursos visuales
+| Comando | Resultado |
+|---|---|
+| `npm run dev` | Compila .local y levanta el servidor en 127.0.0.1, puerto 4173. Incluye panel y vistas institucional, prelanzamiento y comercial bloqueada en subdirectorios cuando el modo base es demo. |
+| `npm run build` | Valida recursos y genera dist con HTML, CSS, JS y archivos locales. Excluye el panel de fundadores. |
+| `npm run preview` | Sirve dist en el puerto 4174 tras compilar. |
+| `npm test` | Ejecuta los casos unitarios y de plantillas con Node. |
+| `npm run test:e2e` | Ejecuta Chromium, axe y controles de red en el puerto 4189 con la configuración de demostración de referencia. |
+| `npm run lint` | Ejecuta ESLint. |
+| `npm run check` | Ejecuta lint, pruebas, compilación y navegador. |
+| `npm run check:launch` | Lista bloqueos reales. Termina con código 1 mientras falten requisitos. Es independiente del control técnico. |
 
-El diseño actual utiliza una representación abstracta del producto realizada con CSS. Las fotografías finales pueden incorporarse posteriormente sin cambiar la arquitectura de contenido ni la experiencia comercial.
+Para preparar el navegador, usa `npx playwright install chromium --only-shell`. Para regenerar las capturas, define `$env:CAPTURES='../capturas'` antes de ejecutar las pruebas de navegador. Evita usar .local, .qa y dist para otros archivos. Se regeneran en cada compilación correspondiente.
+
+## Qué editar
+
+- [Configuración pública](js/site-config.js) para modos, producto, contactos, imágenes, disponibilidad, identidad, analítica, tarifas y controles de revisión. Valores nulos, listas vacías y estados unconfirmed identifican información pendiente. No incluir material privado. Las redes necesitan HTTPS, WhatsApp usa dígitos internacionales, sin signo +.
+- [Contenido](src/content.js) para artículos, preguntas y textos legales. [Portada](src/home.js), [componentes](src/components.js) y [páginas](src/pages.js) generan contenido legible sin JS. Las interacciones se activan con JS. Reemplazar los WebP y sus variantes en assets o cambiar las rutas y los textos alternativos. Cambiar conceptual solo con recursos finales aprobados.
+- [Dominio](js/domain.js), [adaptadores](js/services.js), [checkout](js/flow.js) y [carrito](js/shop.js). Los precios se expresan en centavos, los porcentajes en puntos básicos. El descuento se calcula sobre el subtotal y el impuesto sobre el importe rebajado. Ambos desactivados de origen. El simulador soporta tarifas por zona, peso, cantidad, mínimo de gratuidad, exclusiones y retiro opcional.
+- [Estilos](css/style.css) con tokens, tipografía local, reflujo y reducción de movimiento. Sin framework de interfaz. esbuild empaqueta módulos y minimiza JS y CSS.
+
+## Modos y publicación
+
+| Modo | Alcance |
+|---|---|
+| institutional | Marca y producto informativo, sin compra, precio ni pedidos. |
+| prelaunch | Aviso de disponibilidad futura y contacto si existe. El formulario público se oculta sin integración autorizada. |
+| demo | Simulador completo con precios y entrega ficticios. Fuera de indexación. |
+| live | Espacio reservado. La compilación queda informativa y sin ventas hasta implementar la validación privada. Ningún ajuste público habilita cobros. |
+
+La raíz del repositorio contiene las fuentes. **El directorio para alojamiento estático es dist**. Configura la ruta base según el alojamiento y comprueba la página 404 antes de integrar con GitHub Pages. No hay publicación automática. Mientras no exista dominio confirmado se omiten canonical, og:url y sitemap, y la imagen social usa ruta local. Solo una futura compilación institucional o de prelanzamiento con origen HTTPS aprobado e indexable activado producirá sitemap y enlaces absolutos para indexación. Las políticas en borrador permanecen fuera del mapa. La demo y live bloqueado nunca son indexables.
+
+## Revisión
+
+- [Auditoría del repositorio original](docs/auditoria.md)
+- [Pruebas, rendimiento y límites](docs/qa.md)
+- [Lista de lanzamiento](docs/launch-checklist.md)
+- [Contratos, seguridad, diagrama y modelo de datos](docs/integraciones.md)
+- [Indicadores y eventos](docs/metricas.md)
+- [Materiales de marca e instrucciones de generación](docs/arte.md)

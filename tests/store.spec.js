@@ -19,7 +19,18 @@ async function shot(p, n, sel) {
   if (!process.env.CAPTURES) return;
   const dir = resolve(process.env.CAPTURES);
   mkdirSync(dir, { recursive: true });
-  await p.evaluate(() => document.fonts.ready);
+  await p.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.all(
+      [...document.images]
+        .filter(
+          (el) =>
+            el.getClientRects().length &&
+            el.getBoundingClientRect().top < innerHeight,
+        )
+        .map((el) => el.decode().catch(() => {})),
+    );
+  });
   await (sel ? p.locator(sel) : p).screenshot({
     path: dir + '/' + n + '.png',
     animations: 'disabled',
@@ -324,7 +335,18 @@ test('Reflujo y controles en 14 anchos y horizontal', async ({ page: p }) => {
       1920, 844,
     ]) {
       await p.setViewportSize({ width, height: width === 844 ? 390 : 850 });
-      await p.evaluate(() => document.fonts.ready);
+      await p.evaluate(async () => {
+        await document.fonts.ready;
+        await Promise.all(
+          [...document.images]
+            .filter(
+              (el) =>
+                el.getClientRects().length &&
+                el.getBoundingClientRect().top < innerHeight,
+            )
+            .map((el) => el.decode().catch(() => {})),
+        );
+      });
       expect(
         await p.evaluate(() => document.documentElement.scrollWidth),
         path + ' ' + width,
