@@ -1,6 +1,8 @@
 # Dirección de arte
 
-Logo oficial (variante 7 sobre marfil, 27 sobre fondo oscuro) y signos 5 y 10 del paquete de identidad de Yumana. Recorte de margen transparente y exportación web. Darker Grotesque bajo OFL local. No se redistribuye RNS Nuxai sin licencia web documentada. El acento en cursiva usa una serif del sistema para evocar la línea orgánica del envase.
+Logo oficial (variante 7 sobre marfil, 27 sobre fondo oscuro) y signos 5 y 10 del paquete de identidad de Yumana. Recorte de margen transparente y exportación web. Darker Grotesque bajo OFL local. No se redistribuye RNS Nuxai sin licencia web documentada. El titular y los textos usan Darker Grotesque. Los detalles funcionales emplean una sans serif del sistema. El verde #103012, el aguamarina #26AD68 y el lima #E1E117 proceden del manual. Los fondos suaves de las categorías son una adaptación para lectura en pantalla.
+
+La portada editorial usa hoja.webp y reserva bosque.webp para la presentación del gel. Los signos de las categorías y el trazo de portada son exportaciones WebP de los PNG de RECURSOS GRÁFICOS, 300ppi, Artboard 4 copy. Los archivos 4, 5, 6 y 7 corresponden a cuerpo, vinculos, salud y sexual. El 8 corresponde a trazo. Los archivos 12, 13, 14 y 15 corresponden a silueta, encuentro, descanso y brote. Las formas decorativas llevan alternativa vacía. Mantener el logo en sus proporciones originales y no confundirlo con las formas decorativas.
 
 Imágenes conceptuales de demostración generadas con la herramienta integrada de OpenAI a partir de la referencia visual de la página 30 del manual para las dos primeras. Los másteres PNG se conservan fuera del sitio. WebP, miniaturas y tarjeta social en assets/. Antes del lanzamiento sustituirlos por recursos aprobados y verificar textos alternativos.
 

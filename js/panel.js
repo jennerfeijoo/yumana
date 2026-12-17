@@ -67,7 +67,7 @@ export function panel(c, services) {
         available: f.available.checked,
       }),
     );
-    location.href = 'index.html';
+    location.href = 'producto.html';
   };
   $('#create').onclick = async (ev) => {
     const b = ev.target;

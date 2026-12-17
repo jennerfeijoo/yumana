@@ -1,5 +1,15 @@
 # Verificación del piloto
 
+## Revisión editorial del 17 de diciembre de 2026
+
+La revisión actual superó ESLint, 14 pruebas de Node, la compilación, 16 escenarios de Playwright en Chromium y la generación de Pages. La instantánea contiene 21 páginas HTML. El control de lanzamiento comercial sigue devolviendo 15 pendientes.
+
+Se añadieron controles de enlaces, fuentes, navegación, búsqueda por palabras con o sin tildes, lectura sin JavaScript y ausencia de formularios de compra en las guías. Se comprobó el reflujo de portada, producto, checkout y dos guías entre 320 y 1920 px y en horizontal. Las ocho guías se probaron con axe en vista móvil. También se verificaron los 16 enlaces HTTP externos por separado. Estas pruebas no sustituyen la revisión clínica o de accesibilidad con personas.
+
+Los resultados de rendimiento y las capturas del piloto comercial que siguen corresponden a la versión anterior al cambio de portada.
+
+## Historial del piloto de tienda
+
 Revisión local del 16 y 17 de diciembre de 2026. Node 24.16, Chromium de Playwright en Windows. El servidor de desarrollo utiliza /yumana/. Las pruebas de navegador recompilan una copia independiente en el puerto 4189 y verifican solicitudes locales GET y errores de página. Ningún cargo, envío de correo, conexión a una base privada ni publicación.
 
 ## Resultados

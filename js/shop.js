@@ -61,10 +61,10 @@ export function shop(c) {
       return;
     cart.set(0);
     for (const k of ['orders', 'list', 'settings']) session.remove(k);
-    if (page === 'index') {
-      history.replaceState(null, '', 'index.html#reinicio');
+    if (page === 'producto') {
+      history.replaceState(null, '', 'producto.html#reinicio');
       location.reload();
-    } else location.replace('index.html#reinicio');
+    } else location.replace('producto.html#reinicio');
   }
   sync();
   window.addEventListener('storage', (ev) => {

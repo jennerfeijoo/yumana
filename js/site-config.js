@@ -10,9 +10,8 @@ export const site = {
   currency: 'USD',
   brand: 'Yumana',
   slogan: 'Tu cuerpo es un paisaje.',
-  signature: 'Cuídalo como tal.',
   description:
-    'Bienestar íntimo desde Ecuador. Descubre el gel de higiene íntima a base de agua con cannabis de Yumana y nuestra filosofía de cuidado sin prejuicios.',
+    'Guías sobre salud y salud sexual, desde Ecuador. Encuentra respuestas sobre descanso, cuidado íntimo, prevención, consentimiento y placer.',
   message: 'Bienestar íntimo desde Ecuador',
   logo: 'logo.png',
   inverseLogo: 'white.png',
@@ -33,9 +32,9 @@ export const site = {
   product: {
     id: 'yumana-gel',
     sku: null,
-    name: 'Gel de higiene íntima a base de agua con cannabis',
+    name: 'Gel de higiene íntima',
     description:
-      'Nuestro primer gel de higiene íntima, desarrollado en Ecuador. Una fórmula a base de agua con cannabis para una manera personal de vivir el cuidado.',
+      'Nuestro primer producto de higiene íntima, desarrollado en Ecuador. La composición y las instrucciones definitivas están pendientes de confirmación.',
     category: 'Higiene íntima',
     enabled: true,
     volume: null,
@@ -58,8 +57,6 @@ export const site = {
       },
     ],
     features: [
-      ['drop', 'A base de agua'],
-      ['leaf', 'Con cannabis'],
       ['mountain', 'Desarrollado en Ecuador'],
       ['heart', 'Cuidado sin prejuicios'],
     ],

@@ -29,6 +29,10 @@ export const policies = {
         'Esta versión funciona sin cookies de publicidad ni herramientas externas de medición. El alojamiento puede procesar datos técnicos necesarios para servir las páginas.',
       ],
       [
+        'Guías y búsquedas',
+        'El buscador filtra las guías en tu dispositivo. Yumana no envía ni guarda lo que escribes. Tu navegador puede conservar en el historial las páginas que visitas. Al seguir un enlace externo, se aplica la política de ese sitio.',
+      ],
+      [
         'Pruebas locales',
         'Usa datos ficticios. La demostración mantiene los campos de contacto y dirección en memoria mientras avanzas. El navegador puede conservar el identificador de producto y la cantidad del carrito. Los pedidos de prueba de la pestaña solo contienen un código aleatorio, importes, provincia, opciones y estados simulados.',
       ],
@@ -89,7 +93,7 @@ export const articles = [
     slug: 'pausa',
     title: 'Una pausa a tu manera',
     category: 'Autocuidado',
-    photo: 'hero',
+    photo: null,
     text: [
       'El agua que corre, la textura de una toalla, un minuto de silencio. En medio de una rutina apurada, hay detalles que apenas percibimos. ¿Cuál de ellos te gustaría disfrutar un poco más?',
       'Prueba a hacerte una pregunta al terminar el día. ¿Qué momento sentí mío? Tal vez fue decir que necesitabas tiempo, cerrar la puerta o caminar sin mirar el teléfono.',
@@ -100,7 +104,7 @@ export const articles = [
     slug: 'etiqueta',
     title: 'Cómo leer una etiqueta',
     category: 'Consumo consciente',
-    photo: 'product',
+    photo: null,
     text: [
       'Empieza por la denominación. ¿Qué tipo de producto tienes en las manos? Dos envases parecidos pueden tener finalidades distintas. Busca también el contenido nominal antes de comparar presentaciones.',
       'Distingue los ingredientes destacados en el frente de la lista completa. Una planta dibujada en el envase no te dice por sí sola cuál es la composición ni cómo se utiliza el producto.',
@@ -110,31 +114,23 @@ export const articles = [
 ];
 export const faq = [
   [
-    '¿Qué es Yumana?',
-    'Somos una marca ecuatoriana de bienestar íntimo. Nuestro primer producto es un gel de higiene íntima a base de agua con cannabis.',
+    '¿Puedo leer sin registrarme?',
+    'Sí. Todas las guías son de acceso libre. Puedes buscar por tema o palabra sin crear una cuenta, comprar ni explicar tu situación.',
   ],
   [
-    '¿Qué significa que contenga cannabis?',
-    'El cannabis forma parte de la fórmula comunicada por Yumana. Su presencia por sí sola no indica un efecto médico.',
+    '¿Cómo eligen las fuentes?',
+    'Usamos materiales de organismos de salud y de educación sexual. Al pie de cada guía encontrarás enlaces y la fecha de consulta. Los textos educativos están pendientes de revisión clínica.',
   ],
   [
-    '¿Contiene CBD?',
-    'La descripción inicial de Yumana menciona CBD. Consulta la composición definitiva en la etiqueta oficial.',
+    '¿Puedo hacer una consulta médica aquí?',
+    'Yumana ofrece información general. Para orientación personal, contacta con un centro de salud. La sección de atención en Ecuador explica cómo solicitar una cita.',
   ],
   [
-    '¿Cómo consulto los ingredientes y las precauciones?',
-    'Revisa la lista completa y las advertencias de la etiqueta antes de usar el producto.',
+    '¿Cómo se relacionan las guías con el gel?',
+    'Puedes usar las guías de forma independiente. La ficha del gel se presenta aparte. Es un producto de higiene íntima y no se ofrece como tratamiento médico.',
   ],
   [
-    '¿Cómo se utiliza el gel?',
-    'Sigue las indicaciones del envase sobre la zona de aplicación, cantidad y frecuencia.',
-  ],
-  [
-    '¿Es un medicamento?',
-    'Yumana presenta este gel como producto de higiene íntima. No se ofrece como tratamiento médico.',
-  ],
-  [
-    '¿Dónde se desarrolla?',
-    'Yumana nació en Ecuador y aquí desarrollamos nuestra primera fórmula.',
+    '¿Dónde puedo comprar el gel?',
+    'La venta todavía no está habilitada. La ficha presenta el concepto del producto. Los importes y pedidos que aparecen en la demostración son ficticios.',
   ],
 ];

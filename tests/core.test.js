@@ -27,6 +27,8 @@ import {
   validOrder,
 } from '../js/services.js';
 import { pages } from '../src/pages.js';
+import { guides, resources, topics } from '../src/guides.js';
+import { existsSync } from 'node:fs';
 const copy = () => structuredClone(site);
 const memory = () => {
   const m = new Map();
@@ -257,4 +259,53 @@ test('Analítica sintética sin PII ni compra duplicada', () => {
   assert.deepEqual(a.log, [
     { event: 'purchase', simulated: true, units: 2, valueCents: 7000 },
   ]);
+});
+
+test('Guías con fuentes, imágenes y relaciones válidas. Sin ficha comercial en los metadatos', () => {
+  const out = pages(site);
+  assert.equal(guides.length, 8);
+  assert.equal(new Set(guides.map((g) => g.slug)).size, 8);
+  for (const g of guides) {
+    const page = out[g.slug + '.html'];
+    assert.match(page, /"@type":"Article"/);
+    assert.doesNotMatch(
+      page,
+      /"@type":"Product"|data-act="add"|social.jpg|data-act="cart"/,
+    );
+    assert.ok(g.sources.length);
+    for (const s of g.sources) {
+      assert.ok(resources[s][1].startsWith('https://'));
+      assert.ok(page.includes(resources[s][1]));
+    }
+    assert.ok(g.related !== g.slug && out[g.related + '.html']);
+    for (const k of [g.topic, topics[g.topic][1]])
+      assert.ok(existsSync('assets/' + k + '.webp'));
+  }
+  assert.ok(existsSync('assets/trazo.webp'));
+  assert.ok(!out['index.html'].includes('data-act="add"'));
+  assert.ok(
+    out['index.html'].indexOf('id="universo"') <
+      out['index.html'].indexOf('id="producto"'),
+  );
+});
+test('Las anclas internas existen incluso al cambiar de modo o desactivar las lecturas', () => {
+  for (const mode of ['demo', 'institutional', 'prelaunch', 'live']) {
+    for (const articles of [true, false]) {
+      const out = pages({
+        ...site,
+        mode,
+        features: { ...site.features, articles },
+      });
+      for (const [file, body] of Object.entries(out)) {
+        for (const [, url, hash] of body.matchAll(
+          /href="([a-z0-9.-]*)#([a-z0-9-]+)"/g,
+        )) {
+          assert.ok(
+            out[url || file]?.includes('id="' + hash + '"'),
+            file + ' -> ' + url + '#' + hash,
+          );
+        }
+      }
+    }
+  }
 });

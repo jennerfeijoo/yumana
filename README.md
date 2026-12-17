@@ -1,12 +1,16 @@
 # Yumana · piloto para Ecuador
 
-La versión predeterminada es una tienda de demostración en español y USD. Las imágenes del envase son conceptuales. No acepta pedidos reales, captura tarjetas, conecta bases de datos ni envía correos o mensajes.
+La portada ofrece ocho guías de salud y bienestar sexual, una ruta de atención en Ecuador y tres lecturas de marca. El gel tiene una ficha propia con un simulador en USD. Las imágenes del envase son conceptuales. No acepta pedidos reales, captura tarjetas, conecta bases de datos ni envía correos o mensajes.
+
+Las guías son borradores educativos con referencias. Antes de difundirlas, validar contenido con profesionales de salud, responsables y canales locales. La autoría clínica no está acreditada. El simulador y la lista de espera funcionan únicamente con datos de prueba.
 
 ## Probar en Windows
 
-Abre **Iniciar.cmd** en la carpeta del proyecto. Requiere Node.js 22.13+ o 24 LTS y npm. Si faltan dependencias las instala desde el archivo de bloqueo. Abre [la tienda local](http://127.0.0.1:4173/yumana/). Mantén el servidor abierto mientras pruebas. Si ya está en ejecución, el iniciador reutiliza la instancia local.
+Abre **Iniciar.cmd** en la carpeta del proyecto. Requiere Node.js 22.13+ o 24 LTS y npm. Si faltan dependencias las instala desde el archivo de bloqueo. Abre [la web local](http://127.0.0.1:4173/yumana/). Mantén el servidor abierto mientras pruebas. Si ya está en ejecución, el iniciador reutiliza la instancia local.
 
-1. Abre **Producto**, cambia de foto y amplíala. Añade el gel y aumenta la cantidad a tres. El subtotal esperado es 105 USD.
+Abre **Explorar las guías**, busca «sueño» o filtra por tema. Prueba «ITS», abre la guía, revisa las fuentes y navega a una lectura relacionada. **Dónde consultar** lleva a los canales de atención de Ecuador. Las guías y la portada no inicializan la tienda. Las búsquedas se filtran en el navegador sin añadir términos a la URL ni al almacenamiento.
+
+1. Abre **Gel íntimo**, cambia de foto y amplíala. Añade el gel y aumenta la cantidad a tres. El subtotal esperado es 105 USD.
 2. Pulsa **Continuar con la compra**, luego **Usar datos de ejemplo**. Elige entrega estándar en Pichincha. En el escenario inicial se suman 3,50 USD ficticios.
 3. Selecciona un método simulado y prueba un rechazo. Edita el pago, elige aprobación y confirma. El total de ejemplo será 108,50 USD. Usa **Seguir pedido** para avanzar por las etapas.
 4. Abre el [panel local](http://127.0.0.1:4173/yumana/panel.html) para variar precio, tarifa, disponibilidad y resultado del pago. **Aplicar y ver tienda** guarda los ajustes en la pestaña. **Simular pedido** usa los ajustes guardados y el resultado seleccionado. **Reiniciar demostración** elimina los datos de la prueba.
@@ -38,6 +42,7 @@ Para preparar el navegador, usa `npx playwright install chromium --only-shell`. 
 ## Qué editar
 
 - [Configuración pública](js/site-config.js) para modos, producto, contactos, imágenes, disponibilidad, identidad, analítica, tarifas y controles de revisión. Valores nulos, listas vacías y estados unconfirmed identifican información pendiente. No incluir material privado. Las redes necesitan HTTPS, WhatsApp usa dígitos internacionales, sin signo +.
+- [Guías](src/guides.js) para preguntas, categorías, etiquetas de búsqueda, respuestas, lecturas relacionadas y fuentes. La fecha es la de consulta de los materiales. Revisar todas las fuentes antes de cambiarla. Conservar direcciones existentes al editar títulos y verificar que cada guía apunte a otra. Las tres lecturas de marca se muestran aparte.
 - [Contenido](src/content.js) para artículos, preguntas y textos legales. [Portada](src/home.js), [componentes](src/components.js) y [páginas](src/pages.js) generan contenido legible sin JS. Las interacciones se activan con JS. Reemplazar los WebP y sus variantes en assets o cambiar las rutas y los textos alternativos. Cambiar conceptual solo con recursos finales aprobados.
 - [Dominio](js/domain.js), [adaptadores](js/services.js), [checkout](js/flow.js) y [carrito](js/shop.js). Los precios se expresan en centavos, los porcentajes en puntos básicos. El descuento se calcula sobre el subtotal y el impuesto sobre el importe rebajado. Ambos desactivados de origen. El simulador soporta tarifas por zona, peso, cantidad, mínimo de gratuidad, exclusiones y retiro opcional.
 - [Estilos](css/style.css) con tokens, tipografía local, reflujo y reducción de movimiento. Sin framework de interfaz. esbuild empaqueta módulos y minimiza JS y CSS.

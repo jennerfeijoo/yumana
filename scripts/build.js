@@ -40,7 +40,7 @@ export async function generate(c, dir, dev = false) {
   await build({
     stdin: {
       contents: `import {init} from './js/main.js';${demo ? "import {shop} from './js/shop.js';" : ''}${dev && demo ? "import {panel,settings} from './js/panel.js';" : ''}
- const c=${JSON.stringify(config)};init(c);${dev && demo ? 'settings(c);' : ''}${demo ? 'const services=shop(c);' : ''}${dev && demo ? 'panel(c,services);' : ''}`,
+ const c=${JSON.stringify(config)};init(c);if(!document.body.hasAttribute('data-editorial')){${dev && demo ? 'settings(c);' : ''}${demo ? 'const services=shop(c);' : ''}${dev && demo ? 'panel(c,services);' : ''}}`,
       resolveDir: process.cwd(),
     },
     bundle: true,

@@ -84,9 +84,9 @@ test('Portada, navegación, artículos, legales, fragmentos y error 404', async 
   await p.goto('./');
   await shot(p, '01-inicio');
   await shot(p, '02-hero', '.hero');
-  await action(p, 'slideNext');
-  await expect(p.locator('.s1')).toBeVisible();
-  await action(p, 'slideBack');
+  await p.locator('.hero a').click();
+  await expect(p).toHaveURL(/#universo/);
+  await expect(p.locator('.guideCard')).toHaveCount(8);
   await shot(p, '03-presentacion', '#producto');
   await p.locator('#faq-1 summary').click();
   await expect(p.locator('#faq-1 p')).toBeVisible();
@@ -113,6 +113,7 @@ test('Portada, navegación, artículos, legales, fragmentos y error 404', async 
       .evaluateAll((as) => as.map((a) => a.getAttribute('href')))) {
       expect(href).toBeTruthy();
       expect(href).not.toBe('#');
+      if (href.startsWith('https://') || href.startsWith('tel:')) continue;
       const [file, fragment] = href.split('#');
       if (file && !seen.has(file) && file.endsWith('.html')) queue.push(file);
       if (fragment && (!file || file === path))
@@ -130,6 +131,14 @@ test('Portada, navegación, artículos, legales, fragmentos y error 404', async 
     'etiqueta',
     'pausa',
     'paisaje',
+    'higiene-intima',
+    'consentimiento',
+    'pruebas-its',
+    'dormir-mejor',
+    'dolor-menstrual',
+    'hablar-de-placer',
+    'preservativo',
+    'estres',
   ])
     expect(seen.has(v + '.html')).toBeTruthy();
   expect((await p.goto('perdido/ruta')).status()).toBe(404);
@@ -173,6 +182,8 @@ test('Carrito persistente en páginas, actualización y vaciado', async ({
   page: p,
 }) => {
   await p.goto('./');
+  await p.locator('#producto a').click();
+  await expect(p).toHaveURL(/producto.html/);
   await action(p, 'add');
   await action(p, 'plus');
   await action(p, 'plus');
@@ -290,7 +301,7 @@ test('Cancelar y volver al carrito, almacenamiento roto, imagen no disponible', 
 test('Espera ficticia y consentimiento, sin transmisión', async ({
   page: p,
 }) => {
-  await p.goto('index.html#novedades');
+  await p.goto('producto.html#novedades');
   const btn = p.locator('#signup button').first();
   await btn.click();
   await expect(p.locator('#list-result')).toContainText('Confirma');
@@ -328,7 +339,13 @@ test('Modos aislados y panel local', async ({ page: p }) => {
   await expect(p.locator('.availability')).toContainText('Sin inventario');
 });
 test('Reflujo y controles en 14 anchos y horizontal', async ({ page: p }) => {
-  for (const path of ['./', 'producto.html', 'checkout.html']) {
+  for (const path of [
+    './',
+    'producto.html',
+    'checkout.html',
+    'pruebas-its.html',
+    'consentimiento.html',
+  ]) {
     await p.goto(path);
     for (const width of [
       320, 360, 375, 390, 412, 430, 768, 820, 1024, 1280, 1366, 1440, 1536,
@@ -423,6 +440,10 @@ test('Gestos táctiles, modo sin JS y movimiento reducido', async ({
   await off.goto('http://127.0.0.1:4189/yumana/');
   await expect(off.locator('h1')).toContainText('Tu cuerpo');
   await expect(off.locator('#faq-1 summary')).toBeVisible();
+  await expect(off.locator('.guideCard')).toHaveCount(8);
+  await expect(off.locator('#busqueda')).toBeHidden();
+  await off.locator('a[href="preservativo.html"]').first().click();
+  await expect(off.locator('.references a').first()).toBeVisible();
   await off.close();
 });
 test('Panel, control de cantidad máxima, espera con error y recuperación tras reinicio', async ({
@@ -438,7 +459,7 @@ test('Panel, control de cantidad máxima, espera con error y recuperación tras 
   await expect(p.locator('[data-act=plus]')).toBeDisabled();
   await action(p, 'delete');
   await p.keyboard.press('Escape');
-  await p.goto('index.html#novedades');
+  await p.goto('producto.html#novedades');
   await p.fill('#signup [name=email]', 'prueba');
   await p.locator('#signup button').first().click();
   await expect(p.locator('#signup input[type=email]')).toHaveAttribute(
@@ -467,4 +488,65 @@ test('Almacenamiento denegado, ajustes no sensibles y navegación institucional'
   await action(p, 'zoom');
   await p.keyboard.press('Escape');
   await expect(p.locator('.price')).toHaveCount(0);
+});
+
+test('Búsqueda local, filtros combinados y recuperación sin enviar la consulta', async ({
+  page: p,
+}) => {
+  await p.goto('./');
+  const search = p.getByRole('searchbox');
+  const results = p.locator('.guideCard:visible');
+  await p.locator('[data-topic=sexual]').click();
+  await expect(results).toHaveCount(2);
+  await search.fill('Pruebas de ITS');
+  await expect(results).toHaveCount(1);
+  await expect(results).toContainText('pruebas de ITS');
+  await search.fill('consulta privada sin resultados');
+  await expect(p.locator('.noResults')).toBeVisible();
+  await p.locator('[data-clear]').click();
+  await expect(search).toBeFocused();
+  await expect(results).toHaveCount(8);
+  await search.fill('como cuido mi vulva');
+  await expect(results).toHaveCount(1);
+  await search.fill('SUENO');
+  await expect(results).toContainText('dormir mejor');
+  expect(
+    await p.evaluate(() => [
+      location.search,
+      location.hash,
+      localStorage.length,
+      sessionStorage.length,
+      JSON.stringify(window.yumanaEvents),
+    ]),
+  ).toEqual(['', '', 0, 0, '[{"event":"page_view","simulated":true}]']);
+  await results.click();
+  await expect(p.locator('h1')).toContainText('dormir mejor');
+  await p.locator('.related').click();
+  await expect(p).toHaveURL(/estres.html/);
+  await p.locator('.helpLink a').click();
+  await expect(p).toHaveURL(/#ayuda/);
+  await expect(p.locator('#ayuda')).toBeInViewport();
+});
+test('Las ocho guías son accesibles desde móvil y mantienen la compra separada', async ({
+  page: p,
+}) => {
+  await p.setViewportSize({ width: 360, height: 800 });
+  await p.goto('./');
+  const urls = await p
+    .locator('.guideCard')
+    .evaluateAll((nodes) => nodes.map((a) => a.href));
+  for (const url of urls) {
+    await p.goto(url);
+    await expect(p.locator('.guide h1')).toHaveCount(1);
+    await expect(p.locator('.references a').first()).toBeVisible();
+    await expect(
+      p.locator('main a[href="producto.html"],[data-act=cart],form,.price'),
+    ).toHaveCount(0);
+    await expect(p.locator('main')).not.toContainText(
+      /gel íntimo|añadir al carrito|cannabis/i,
+    );
+    await axe(p);
+  }
+  await p.locator('.back').first().click();
+  await expect(p).toHaveURL(/#universo/);
 });

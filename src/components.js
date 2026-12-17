@@ -1,5 +1,6 @@
 import { escape as e, canBuy, money, verified } from '../js/domain.js';
 const paths = {
+  search: 'M17.5 10.5a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM16 16l5 5',
   arrow: 'M3 12h18m-7-7 7 7-7 7',
   back: 'M21 12H3m7-7-7 7 7 7',
   down: 'M12 3v18m-7-7 7 7 7-7',
@@ -60,11 +61,10 @@ export function product(c, full) {
     .map(([l, k]) => `<b>${l}</b> · ${e(p.usage[k])}`)
     .join('<br>');
   const rows =
-    details('Descripción', e(p.description)) +
     details(
       'Ingredientes',
       e(p.ingredients.join(', ')) ||
-        'La fórmula es a base de agua con cannabis. Consulta la lista completa en la etiqueta oficial.',
+        'La lista completa está pendiente de verificación. Comprueba los ingredientes en la etiqueta antes de usarlo.',
       'ingredientes',
     ) +
     details(
@@ -93,7 +93,7 @@ export function product(c, full) {
  <section id="producto" class="wrap duo product ${full ? 'full' : ''}">${gallery(p, full)}
  <div class="copy"><div class="between"><span class="kicker">${full ? e(p.category) : 'Nuestro primer producto'}</span>${full ? share : ''}</div>
  <${h}>${title}</${h}>${p.volume ? `<p>${e(p.volume)}</p>` : ''}
- ${full ? '' : `<p>${e(p.description)}</p>`}
+ <p>${e(p.description)}</p>
  ${
    active
      ? `<div class="price"><strong>${money(p.priceCents, c)}</strong> ${e(c.currency)} · Precio de prueba</div>
@@ -104,7 +104,8 @@ export function product(c, full) {
  <p class="small">Envío según destino · Pago simulado, sin datos bancarios.<br><a href="envios.html">Envíos</a> &nbsp; <a href="devoluciones.html">Cambios y devoluciones</a></p>`
      : `<p class="notice">${demo ? 'Producto no disponible para simulación.' : c.mode === 'prelaunch' ? 'Próximamente en Ecuador.' : 'Venta aún no habilitada.'} <a href="index.html#preguntas">Ver preguntas</a></p>`
  }
- ${full ? rows : `<a class="link" href="producto.html">Ver ingredientes y modo de uso ${icon('arrow')}</a>`}
+ ${full && c.features.articles ? '<p class="small"><a href="etiqueta.html">Cómo leer una etiqueta</a></p>' : ''}
+ ${full ? rows : `<a class="link" href="producto.html">Ver ficha del gel ${icon('arrow')}</a>`}
  </div></section>
  ${full && active ? `<div class="sticky" hidden><strong>${money(p.priceCents, c)}</strong><button class="btn" data-act="add">Añadir al carrito</button></div>` : ''}
  ${

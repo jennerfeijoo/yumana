@@ -6,6 +6,12 @@ Eventos de descubrimiento y lectura — `page_view`, `view_item`, `select_item`,
 
 Eventos del recorrido — `add_to_cart`, `remove_from_cart`, `view_cart`, `update_cart`, `begin_checkout`, `add_shipping_info`, `add_payment_info`, `checkout_error`, `checkout_abandon`, `purchase`, `payment_failed` y `waitlist_signup`. La salida de página sin concluir es una señal de posible abandono. Una recarga o una consulta externa también pueden producirla.
 
+## Recorrido de las guías
+
+La entrada en portada y la lectura de artículos no inicializan el almacenamiento de la tienda. El filtro y la búsqueda no registran eventos ni términos. La vista del producto se cuenta al ver su ficha. El registro de prueba se encuentra en esa ficha.
+
+Evaluar la utilidad de la navegación con casos ficticios en pruebas moderadas. Contar tareas resueltas sin ayuda sobre tareas intentadas y el tiempo para encontrar la fuente o el siguiente paso. No registrar motivos personales, términos, URL de lecturas, síntomas ni perfiles de navegación. La apertura de una fuente de salud no implica interés comercial.
+
 ## Medición futura
 
 Acordar período y ventana de atribución, excluir personal y pruebas, separar pedidos reembolsados, contar sesiones de forma coherente y documentar el efecto del consentimiento. Usar los pedidos conciliados del servidor como fuente de ventas.

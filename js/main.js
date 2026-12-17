@@ -82,17 +82,8 @@ export function init(c) {
         d.close();
     }),
   );
-  const slides = all('.slide');
-  let pos = 0,
-    photo = 0;
-  function slide(delta) {
-    if (!slides.length) return;
-    slides[pos].hidden = true;
-    pos = (pos + delta + slides.length) % slides.length;
-    slides[pos].hidden = false;
-    $('#current').textContent = '0' + (pos + 1);
-  }
-  if (slides.length) swipe($('.hero'), slide);
+  initLibrary();
+  let photo = 0;
   const zoom = $('#zoom'),
     pics = c.product.images;
   function change(n) {
@@ -143,12 +134,6 @@ export function init(c) {
       case 'next':
         change(photo + 1);
         break;
-      case 'slideNext':
-        slide(1);
-        break;
-      case 'slideBack':
-        slide(-1);
-        break;
       case 'share':
         track('share_product');
         try {
@@ -183,7 +168,7 @@ export function init(c) {
   }
   anchor();
   window.addEventListener('hashchange', anchor);
-  if ($('#producto'))
+  if (page === 'producto' && $('#producto'))
     new IntersectionObserver(([entry], obs) => {
       if (entry.isIntersecting) {
         track('view_item');
@@ -207,4 +192,76 @@ export function init(c) {
     for (const name of ['resize', 'scroll'])
       window.addEventListener(name, update, { passive: true });
   }
+}
+
+// El filtro opera sobre texto ya presente en el documento. No serializar la consulta.
+function initLibrary() {
+  const input = $('#busqueda');
+  if (!input) return;
+  const normalize = (s) =>
+    s
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim();
+  const cards = all('[data-group]').map((node) => [
+    node,
+    normalize(node.innerText + ' ' + node.dataset.tags),
+  ]);
+  const buttons = all('[data-topic]');
+  $('.search').hidden = $('.topics').hidden = false;
+  let topic = 'all';
+  function update() {
+    const words = normalize(input.value)
+      .split(' ')
+      .filter(
+        (w) =>
+          w &&
+          ![
+            'que',
+            'como',
+            'con',
+            'para',
+            'del',
+            'los',
+            'las',
+            'el',
+            'la',
+            'de',
+            'en',
+            'un',
+            'una',
+            'mi',
+            'y',
+          ].includes(w),
+      );
+    let count = 0;
+    for (const [node, text] of cards) {
+      node.hidden =
+        (topic !== 'all' && node.dataset.group !== topic) ||
+        !words.every((w) => text.includes(w));
+      if (!node.hidden) count++;
+    }
+    for (const b of buttons)
+      b.setAttribute('aria-pressed', String(b.dataset.topic === topic));
+    $('#matches').textContent =
+      count === 1 ? '1 guía encontrada' : count + ' guías encontradas';
+    $('.noResults').hidden = count !== 0;
+  }
+  input.addEventListener('input', update);
+  buttons.forEach(
+    (b) =>
+      (b.onclick = () => {
+        topic = b.dataset.topic;
+        update();
+      }),
+  );
+  $('[data-clear]').onclick = () => {
+    input.value = '';
+    topic = 'all';
+    update();
+    input.focus();
+  };
+  window.addEventListener('pageshow', update);
 }
