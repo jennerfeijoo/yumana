@@ -81,7 +81,7 @@ export const guides = [
     slug: 'higiene-intima',
     topic: 'cuerpo',
     title: '¿Cómo cuido mi vulva?',
-    tags: 'lavado lavar jabón limpieza vagina olor flujo vaginal higiene genital picor picazón ardor irritación',
+    tags: 'lavado lavar jabón limpieza vagina olor flujo vaginal higiene genital picor pica picazón ardor irritación',
     answer:
       'Puedes lavar suavemente la vulva con agua tibia. La vagina se limpia sola y no necesita lavados internos.',
     sections: [
@@ -107,7 +107,7 @@ export const guides = [
     slug: 'consentimiento',
     topic: 'vinculos',
     title: '¿Puedo cambiar de opinión?',
-    tags: 'poner límites consentimiento consentir parar permiso sí no pareja presión intimidad',
+    tags: 'poner límites consentimiento consentir decir parar cambiar parecer permiso sí no pareja presión intimidad',
     answer:
       'Sí. Puedes cambiar de opinión en cualquier momento, incluso si ya habías dicho que sí. Si alguien quiere parar, la actividad se detiene.',
     sections: [
@@ -133,7 +133,7 @@ export const guides = [
     slug: 'pruebas-its',
     topic: 'sexual',
     title: '¿Necesito pruebas de ITS si me siento bien?',
-    tags: 'examen chequeo ETS VIH sida test análisis prueba rápida gratis gratuita infecciones transmisión sexual síntomas pruebas PEP condón roto',
+    tags: 'examen chequeo ETS VIH sida test análisis detectar hacer hago pedir solicitar prueba rápida gratis gratuita infecciones transmisión sexual síntomas pruebas PEP condón roto',
     answer:
       'Es posible. Muchas infecciones de transmisión sexual (ITS) no dan señales. Un profesional de salud puede ayudarte a elegir qué pruebas hacerte y cuándo.',
     alert:
@@ -165,7 +165,7 @@ export const guides = [
     slug: 'dormir-mejor',
     topic: 'salud',
     title: '¿Cómo puedo dormir mejor?',
-    tags: 'sueño insomnio descanso noche cansancio cafeína dormir',
+    tags: 'sueño insomnio descanso noche cansancio cafeína dormir conciliar cuesta no duermo desvelo',
     answer:
       'Prueba a levantarte a una hora parecida cada día. Una rutina sencilla al final de la jornada también puede ayudarte a descansar.',
     sections: [
@@ -191,7 +191,7 @@ export const guides = [
     slug: 'dolor-menstrual',
     topic: 'cuerpo',
     title: '¿Cuándo consultar por dolor menstrual?',
-    tags: 'menstruación cólicos regla ciclo periodo dolor pélvico dismenorrea',
+    tags: 'menstruación cólicos regla ciclo periodo dolor duele dolores pélvico dismenorrea',
     answer:
       'Si los cólicos te impiden estudiar, trabajar o hacer tu vida habitual, vale la pena pedir una consulta. También si el dolor empeora o aparece fuera de la menstruación.',
     alert:
@@ -273,7 +273,7 @@ export const guides = [
     slug: 'estres',
     topic: 'salud',
     title: '¿Qué hago si el estrés me supera?',
-    tags: 'ansiedad agobio tensión salud mental rutina ayuda estrés apoyo',
+    tags: 'ansiedad agobio tensión salud mental rutina ayuda estrés apoyo manejar gestionar controlar reducir',
     answer:
       'Intenta identificar qué te pesa hoy y elige una tarea pequeña que puedas hacer con calma. Hablar con alguien de confianza puede ayudarte a pedir el apoyo que necesitas.',
     sections: [

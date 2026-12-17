@@ -573,3 +573,36 @@ test('Búsquedas frecuentes en la edición informativa y salida hacia atención 
   await expect(p.locator('#ayuda')).toBeInViewport();
   await expect(p.locator('form,[data-act=cart]')).toHaveCount(0);
 });
+
+test('Preguntas en lenguaje cotidiano y temas que aún no cubre la biblioteca', async ({
+  page: p,
+}) => {
+  await p.goto('institutional/');
+  const search = p.getByRole('searchbox');
+  for (const [term, slug] of [
+    ['me pica la vulva', 'higiene-intima'],
+    ['cómo decir que no', 'consentimiento'],
+    ['¿Dónde me hago la prueba de VIH?', 'pruebas-its'],
+    ['me cuesta conciliar el sueño', 'dormir-mejor'],
+    ['me duele mucho la regla', 'dolor-menstrual'],
+    ['cómo hablar de sexo', 'hablar-de-placer'],
+    ['condón roto', 'preservativo'],
+    ['cómo manejar el estrés', 'estres'],
+  ]) {
+    await search.fill(term);
+    await expect(
+      p.locator('.guideCard[href="' + slug + '.html"]'),
+    ).toBeVisible();
+  }
+  for (const term of [
+    'dolor al tener relaciones',
+    'vacuna VPH',
+    'menopausia',
+    'PrEP',
+    'anticonceptivos',
+  ]) {
+    await search.fill(term);
+    await expect(p.locator('.noResults')).toBeVisible();
+  }
+  await expect(p.locator('.noResults a')).toHaveAttribute('href', '#ayuda');
+});

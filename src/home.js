@@ -62,7 +62,7 @@ function library() {
      .map(
        (
          g,
-       ) => `<a href="${g.slug}.html" class="guideCard ${g.topic}" data-group="${g.topic}" data-tags="${e(g.tags)}">
+       ) => `<a href="${g.slug}.html" class="guideCard ${g.topic}" data-group="${g.topic}" data-tags="${e([g.tags, ...g.sections.map(([title]) => title)].join(' '))}">
     <div class="art"><img src="assets/${g.topic}.webp" alt="" width="80" height="79">${icon('arrow')}</div>
     <div><small>${e(topics[g.topic][0])}</small><h3>${e(g.title)}</h3></div></a>`,
      )

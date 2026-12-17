@@ -2,11 +2,11 @@
 
 ## Revisión editorial del 17 de diciembre de 2026
 
-La revisión actual superó ESLint, 15 pruebas de Node, la compilación, 17 escenarios de Playwright en Chromium y la generación de Pages. La instantánea de Pages contiene 16 páginas HTML, incluida la de error, en modo institucional y sin formularios de compra. El simulador queda disponible en desarrollo. El control de lanzamiento comercial sigue devolviendo 15 pendientes.
+La revisión actual superó ESLint, 15 pruebas de Node, la compilación, 18 escenarios de Playwright en Chromium y la generación de Pages. La instantánea de Pages contiene 16 páginas HTML, incluida la de error, en modo institucional y sin formularios de compra. El simulador queda disponible en desarrollo. El control de lanzamiento comercial sigue devolviendo 15 pendientes.
 
 Se añadieron controles de enlaces, fuentes, navegación, búsqueda por palabras con o sin tildes, lectura sin JavaScript y ausencia de formularios de compra en las guías. Se comprobó el reflujo de portada, producto, checkout y dos guías entre 320 y 1920 px y en horizontal. Las ocho guías se probaron con axe en vista móvil. También se verificaron los 17 enlaces HTTPS externos por separado. Estas pruebas no sustituyen la revisión clínica o de accesibilidad con personas.
 
-En una muestra de 16 consultas ficticias sobre temas ya cubiertos, el buscador pasó de encontrar la guía esperada en 11 casos a encontrarla en los 16. Se corrigieron caracteres dañados y se incorporaron términos cotidianos. La muestra sirve para detectar regresiones. No mide la satisfacción ni la comprensión de lectores reales.
+En una muestra de 16 consultas ficticias sobre temas ya cubiertos, el buscador pasó de encontrar la guía esperada en 11 casos a encontrarla en los 16. Se corrigieron caracteres dañados y se incorporaron términos cotidianos. Una segunda muestra de ocho preguntas en lenguaje cotidiano pasó de 3 a 8 aciertos tras incluir los subtítulos y más vocabulario. Se exigen coincidencias completas en palabras de hasta cuatro letras para evitar que «PrEP» devuelva la guía de sueño por la palabra «prepara». La muestra sirve para detectar regresiones. No mide la satisfacción ni la comprensión de lectores reales.
 
 Los resultados de rendimiento y las capturas del piloto comercial que siguen corresponden a la versión anterior al cambio de portada.
 

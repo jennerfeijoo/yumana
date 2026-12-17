@@ -207,42 +207,36 @@ function initLibrary() {
       .trim();
   const cards = all('[data-group]').map((node) => [
     node,
-    normalize(node.innerText + ' ' + node.dataset.tags),
+    normalize(
+      [
+        node.querySelector('small').textContent,
+        node.querySelector('h3').textContent,
+        node.dataset.tags,
+      ].join(' '),
+    ).split(' '),
   ]);
   const buttons = all('[data-topic]');
   $('.search').hidden = $('.topics').hidden = false;
   let topic = 'all';
+  // Ignorar palabras funcionales, sin descartar los términos que distinguen temas de salud.
+  const ignored = new Set(
+    'a al como cual cuando con de del donde el en la las los me mi mucho para por que se un una y'.split(
+      ' ',
+    ),
+  );
   function update() {
     const words = normalize(input.value)
       .split(' ')
-      .filter(
-        (w) =>
-          w &&
-          ![
-            'que',
-            'como',
-            'con',
-            'para',
-            'del',
-            'los',
-            'las',
-            'el',
-            'la',
-            'de',
-            'en',
-            'un',
-            'una',
-            'se',
-            'me',
-            'mi',
-            'y',
-          ].includes(w),
-      );
+      .filter((w) => w && !ignored.has(w));
     let count = 0;
-    for (const [node, text] of cards) {
+    for (const [node, terms] of cards) {
       node.hidden =
         (topic !== 'all' && node.dataset.group !== topic) ||
-        !words.every((w) => text.includes(w));
+        !words.every((w) =>
+          terms.some((term) =>
+            w.length <= 4 ? term === w : term.startsWith(w),
+          ),
+        );
       if (!node.hidden) count++;
     }
     for (const b of buttons)
