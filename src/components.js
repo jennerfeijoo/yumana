@@ -41,7 +41,7 @@ export function gallery(p, full) {
     : '';
   return `<figure class="gallery">
  <div class="stage">${img(first, full)}${button('zoom', 'zoom', 'Ampliar imagen')}${arrows}</div>
- <figcaption>${p.conceptual ? 'Envase conceptual · Solo para demostración' : ''} ${multi ? '<span class="pos" aria-live="polite">1 / ' + p.images.length + '</span>' : ''}</figcaption>
+ <figcaption>${p.conceptual ? 'Envase conceptual' : ''} ${multi ? '<span class="pos" aria-live="polite">1 / ' + p.images.length + '</span>' : ''}</figcaption>
  ${multi ? `<div class="thumbs">${p.images.map((i, n) => `<button data-index="${n}" aria-pressed="${!n}" aria-label="Ver foto ${n + 1}">${img(i)}</button>`).join('')}</div>` : ''}
  <dialog aria-label="Galería ampliada" id="zoom">${close}${img(first)}${arrows}</dialog></figure>`;
 }
@@ -84,10 +84,12 @@ export function product(c, full) {
       'Información sanitaria',
       p.regulatory.verified ? e(p.regulatory.publicCode) : '',
     ) +
-    details(
-      'Envíos y devoluciones',
-      'Consulta las <a href="envios.html">condiciones de envío</a> y la información sobre <a href="devoluciones.html">cambios y devoluciones</a>.',
-    );
+    (demo
+      ? details(
+          'Envíos y devoluciones',
+          'Consulta las <a href="envios.html">condiciones de envío</a> y la información sobre <a href="devoluciones.html">cambios y devoluciones</a>.',
+        )
+      : '');
   const title = e(p.name);
   return `${full ? '<div class="wrap crumbs"><a href="index.html">Inicio</a> &nbsp; / &nbsp; Producto</div>' : ''}
  <section id="producto" class="wrap duo product ${full ? 'full' : ''}">${gallery(p, full)}

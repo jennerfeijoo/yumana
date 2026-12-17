@@ -3,14 +3,23 @@
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { site } from '../js/site-config.js';
 import { compile } from './build.js';
-import { labelDemo } from '../js/domain.js';
+import { guides } from '../src/guides.js';
 
-if (site.mode !== 'demo' || site.indexable || site.base !== '/yumana/') {
+if (
+  !['demo', 'institutional'].includes(site.mode) ||
+  site.indexable ||
+  site.base !== '/yumana/'
+) {
   throw Error(
     'Esta publicación de Pages solo admite el piloto no indexable en /yumana/.',
   );
 }
-await compile(false, { ...site, productionOrigin: site.pagesOrigin });
+// La simulación sigue disponible con npm run dev. Pages solo sirve la web informativa.
+await compile(false, {
+  ...site,
+  mode: 'institutional',
+  productionOrigin: site.pagesOrigin,
+});
 const snapshot = new Map();
 for (const name of await readdir('dist')) {
   if (name === 'assets' || name === '.yumana') continue;
@@ -26,27 +35,31 @@ for (const name of await readdir('dist')) {
   );
   if (
     name.endsWith('.html') &&
-    (!body.includes(labelDemo) ||
+    (/<form\b|data-act="(?:add|cart|direct)"|Precio de prueba|\uFFFD/i.test(
+      body,
+    ) ||
       !body.includes('noindex,nofollow') ||
       !body.includes("connect-src 'none'") ||
       !body.includes("form-action 'none'") ||
       body.includes('panel.html'))
   )
-    throw Error('Falta aislamiento de la demo en ' + name);
+    throw Error('Contenido no apto para la edición informativa en ' + name);
   snapshot.set(name, body);
 }
 for (const name of [
   'index.html',
   'producto.html',
-  'checkout.html',
-  'confirmacion.html',
-  'seguimiento.html',
+  ...guides.map((g) => g.slug + '.html'),
   '404.html',
   'style.css',
   'app.js',
   'robots.txt',
 ]) {
   if (!snapshot.has(name)) throw Error('Falta ' + name);
+}
+for (const name of await readdir('.')) {
+  if (name.endsWith('.html') && !snapshot.has(name))
+    throw Error('Revisar página antigua antes de publicar: ' + name);
 }
 for (const [name, body] of snapshot)
   await writeFile(name, body.replace(/[ \t]+$/gm, '').trimEnd() + '\n');

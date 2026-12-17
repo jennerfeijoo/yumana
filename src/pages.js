@@ -5,12 +5,17 @@ import {
   labelDemo,
   pending,
 } from '../js/domain.js';
-import { policies, articles } from './content.js';
+import {
+  policies as demoPolicies,
+  publicPolicies,
+  articles,
+} from './content.js';
 import { button, icon, close, product, waitlist } from './components.js';
 import { home, article, guidePage } from './home.js';
 import { guides } from './guides.js';
 export function pages(c, dev = false) {
   const demo = c.mode === 'demo',
+    policies = demo ? demoPolicies : publicPolicies,
     active = canBuy(c),
     p = c.product,
     origin = c.productionOrigin + c.base;
@@ -156,7 +161,7 @@ export function pages(c, dev = false) {
  <link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
  ${['index', 'producto'].includes(key) || post ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c')}</script>` : ''}
  </head><body data-page="${key}" ${editorial ? 'data-editorial' : ''} id="arriba"><a class="skip" href="#contenido">Saltar al contenido</a>${head}
- ${editorial ? '<noscript><nav class="wrap">' + links + '</nav></noscript>' : '<noscript>Activa JavaScript para probar los controles interactivos. <a href="producto.html">Ver ficha del producto</a></noscript>'}
+ ${editorial || !demo ? '<noscript><nav class="wrap">' + links + '</nav></noscript>' : '<noscript>Activa JavaScript para probar los controles interactivos. <a href="producto.html">Ver ficha del producto</a></noscript>'}
  <main id="contenido">${body}</main>${footer(editorial)}<div id="toast" role="status"></div></body></html>`;
   }
   result['robots.txt'] = publicURLs.length

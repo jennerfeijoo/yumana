@@ -49,6 +49,10 @@ export const resources = {
     'MedlinePlus · Pruebas de ITS',
     'https://medlineplus.gov/spanish/pruebas-de-laboratorio/pruebas-de-infecciones-de-transmision-sexual-its/',
   ],
+  vihEcuador: [
+    'Ministerio de Salud Pública de Ecuador · Acceso a la prueba rápida de VIH',
+    'https://www.salud.gob.ec/gobierno-del-ecuador-supera-la-meta-mundial-de-diagnostico-de-vih-y-garantiza-una-vida-plena-a-mas-de-44-800-personas-con-tratamiento-continuo/',
+  ],
   pep: [
     'OMS · Profilaxis posterior a la exposición al VIH (en inglés)',
     'https://www.who.int/publications/i/item/9789240095137',
@@ -77,7 +81,7 @@ export const guides = [
     slug: 'higiene-intima',
     topic: 'cuerpo',
     title: '¿Cómo cuido mi vulva?',
-    tags: 'lavado jab�n limpieza vagina olor flujo higiene genital picor picaz�n ardor irritaci�n',
+    tags: 'lavado lavar jabón limpieza vagina olor flujo vaginal higiene genital picor picazón ardor irritación',
     answer:
       'Puedes lavar suavemente la vulva con agua tibia. La vagina se limpia sola y no necesita lavados internos.',
     sections: [
@@ -91,7 +95,7 @@ export const guides = [
       ],
       [
         '¿Y si noto un olor diferente?',
-        'El flujo y el olor pueden variar durante el ciclo. Si notas un olor fuerte y nuevo, picazón, ardor o un cambio llamativo en el flujo, consulta con personal de salud. Si además tienes fiebre o dolor pélvico, busca atención de inmediato.',
+        'El flujo y el olor pueden variar durante el ciclo. Si notas un olor fuerte y nuevo, picazón, ardor o un cambio llamativo en el flujo, consulta con personal de salud. Si tienes fiebre junto con dolor pélvico o abdominal, busca atención de inmediato.',
       ],
     ],
     action:
@@ -103,7 +107,7 @@ export const guides = [
     slug: 'consentimiento',
     topic: 'vinculos',
     title: '¿Puedo cambiar de opinión?',
-    tags: 'límites consentimiento parar permiso sí no pareja presion intimidad',
+    tags: 'poner límites consentimiento consentir parar permiso sí no pareja presión intimidad',
     answer:
       'Sí. Puedes cambiar de opinión en cualquier momento, incluso si ya habías dicho que sí. Si alguien quiere parar, la actividad se detiene.',
     sections: [
@@ -129,11 +133,11 @@ export const guides = [
     slug: 'pruebas-its',
     topic: 'sexual',
     title: '¿Necesito pruebas de ITS si me siento bien?',
-    tags: 'examen chequeo ETS VIH sida test analisis infecciones transmisión sexual síntomas pruebas PEP condón roto',
+    tags: 'examen chequeo ETS VIH sida test análisis prueba rápida gratis gratuita infecciones transmisión sexual síntomas pruebas PEP condón roto',
     answer:
       'Es posible. Muchas infecciones de transmisión sexual (ITS) no dan señales. Un profesional de salud puede ayudarte a elegir qué pruebas hacerte y cuándo.',
     alert:
-      'Si pudiste exponerte al VIH, busca atención urgente ahora. La profilaxis posexposición (PEP) debe iniciarse cuanto antes, idealmente en las primeras 24 horas y a más tardar a las 72. Si pasó más tiempo, consulta igualmente.',
+      'Si pudiste exponerte al VIH, busca atención urgente ahora. La profilaxis posexposición (PEP) debe iniciarse cuanto antes, idealmente en las primeras 24 horas y a más tardar a las 72 horas. Si pasó más tiempo, consulta igualmente.',
     sections: [
       [
         '¿Qué me pueden preguntar?',
@@ -144,13 +148,17 @@ export const guides = [
         'Depende de la infección que se quiera detectar. Pueden pedir sangre u orina, o tomar una muestra con un hisopo en una zona concreta, como la garganta. Pregunta qué incluye cada prueba.',
       ],
       [
+        'Dónde pedir una prueba de VIH en Ecuador',
+        'El Ministerio de Salud Pública indica que puedes pedir una prueba rápida de VIH gratuita, voluntaria y confidencial en los centros de salud del país. Esa prueba solo detecta el VIH. Pregunta por separado qué otras pruebas de ITS te convienen.',
+      ],
+      [
         'Antes de irte',
         'Pregunta cuándo recibirás los resultados y si una prueba hecha ahora tendría que repetirse. Si alguna da positivo, pide indicaciones sobre tratamiento, prevención y cómo avisar a tus parejas.',
       ],
     ],
     action:
       'Una forma de empezar es decir «Me siento bien, pero quiero saber qué pruebas me convienen y en qué fechas».',
-    sources: ['its', 'pruebas', 'pep'],
+    sources: ['its', 'pruebas', 'vihEcuador', 'pep'],
     related: 'preservativo',
   },
   {
@@ -237,11 +245,11 @@ export const guides = [
     slug: 'preservativo',
     topic: 'sexual',
     title: '¿Qué debo revisar al usar un condón?',
-    tags: 'preservativo externo condones látex lubricante prevención anticoncepción embarazo VIH ITS roto romper PEP',
+    tags: 'preservativo externo condones látex lubricante prevención anticoncepción embarazo VIH ITS roto romper rompió rompe rotura emergencia PEP',
     answer:
       'Revisa la fecha de vencimiento y que el empaque esté intacto. Usa un condón nuevo desde el inicio hasta el final de cada relación sexual.',
     alert:
-      'Si se rompió y pudo haber exposición al VIH, acude ahora a urgencias para valorar la PEP. Debe iniciarse cuanto antes y dentro de las 72 horas. Si hay riesgo de embarazo, consulta cuanto antes sobre anticoncepción de urgencia.',
+      'Si el condón se rompió y pudo haber exposición al VIH, acude ahora a urgencias para valorar la profilaxis posexposición (PEP). Si está indicada, debe iniciarse cuanto antes, a más tardar a las 72 horas. Si hay riesgo de embarazo, consulta hoy por la anticoncepción de urgencia. Hay opciones hasta cinco días después y son más eficaces cuanto antes se usen.',
     sections: [
       [
         'Antes del contacto',

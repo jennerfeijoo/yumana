@@ -550,3 +550,26 @@ test('Las ocho guías son accesibles desde móvil y mantienen la compra separada
   await p.locator('.back').first().click();
   await expect(p).toHaveURL(/#universo/);
 });
+
+test('Búsquedas frecuentes en la edición informativa y salida hacia atención local', async ({
+  page: p,
+}) => {
+  await p.goto('institutional/');
+  const box = p.getByRole('searchbox');
+  for (const [term, slug] of [
+    ['jabón', 'higiene-intima'],
+    ['picazón', 'higiene-intima'],
+    ['flujo vaginal', 'higiene-intima'],
+    ['poner límites', 'consentimiento'],
+    ['se me rompió el condón', 'preservativo'],
+  ]) {
+    await box.fill(term);
+    await expect(
+      p.locator('.guideCard[href="' + slug + '.html"]'),
+    ).toBeVisible();
+  }
+  await box.fill('tema sin guía');
+  await p.locator('.noResults a').click();
+  await expect(p.locator('#ayuda')).toBeInViewport();
+  await expect(p.locator('form,[data-act=cart]')).toHaveCount(0);
+});

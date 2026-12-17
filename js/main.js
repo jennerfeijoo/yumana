@@ -232,6 +232,8 @@ function initLibrary() {
             'en',
             'un',
             'una',
+            'se',
+            'me',
             'mi',
             'y',
           ].includes(w),

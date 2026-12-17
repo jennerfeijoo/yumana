@@ -309,3 +309,23 @@ test('Las anclas internas existen incluso al cambiar de modo o desactivar las le
     }
   }
 });
+
+test('La edición de Pages excluye la tienda, sus textos y caracteres corruptos', () => {
+  const out = pages({
+    ...site,
+    mode: 'institutional',
+    productionOrigin: site.pagesOrigin,
+  });
+  for (const [name, body] of Object.entries(out)) {
+    assert.doesNotMatch(
+      name,
+      /^(checkout|seguimiento|confirmacion|envios|devoluciones|panel)\.html$/,
+    );
+    assert.doesNotMatch(
+      body,
+      /<form\b|data-act="(?:add|cart|direct)"|Precio de prueba|simulador|pedido ficticio|\uFFFD/i,
+    );
+    if (name.endsWith('.html')) assert.match(body, /noindex,nofollow/);
+  }
+  assert.match(out['pruebas-its.html'], /salud.gob.ec/);
+});

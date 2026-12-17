@@ -1,6 +1,6 @@
 # Yumana · piloto para Ecuador
 
-La portada ofrece ocho guías de salud y bienestar sexual, una ruta de atención en Ecuador y tres lecturas de marca. El gel tiene una ficha propia con un simulador en USD. Las imágenes del envase son conceptuales. No acepta pedidos reales, captura tarjetas, conecta bases de datos ni envía correos o mensajes.
+La portada ofrece ocho guías de salud y bienestar sexual, una ruta de atención en Ecuador y tres lecturas de marca. El gel tiene una ficha informativa. La simulación en USD se conserva para desarrollo local. Las imágenes del envase son conceptuales. No acepta pedidos reales, captura tarjetas, conecta bases de datos ni envía correos o mensajes.
 
 Las guías son borradores educativos con referencias. Antes de difundirlas, validar contenido con profesionales de salud, responsables y canales locales. La autoría clínica no está acreditada. El simulador y la lista de espera funcionan únicamente con datos de prueba.
 
@@ -56,7 +56,7 @@ Para preparar el navegador, usa `npx playwright install chromium --only-shell`. 
 | demo | Simulador completo con precios y entrega ficticios. Fuera de indexación. |
 | live | Espacio reservado. La compilación queda informativa y sin ventas hasta implementar la validación privada. Ningún ajuste público habilita cobros. |
 
-**GitHub Pages publica automáticamente la raíz de main en [jennerfeijoo.github.io/yumana/](https://jennerfeijoo.github.io/yumana/).** Para actualizar la demostración, edita las fuentes, ejecuta `npm run check` y luego `npm run build:pages`. Revisa y versiona también los HTML, app.js, style.css y robots.txt generados en la raíz. El sitio reutiliza assets/ y excluye las fuentes y el panel mediante _config.yml. No edites a mano la instantánea. El comando de Pages solo admite el modo demo, con noindex y sin formularios remotos. Usa la URL de Pages en los metadatos de esta copia. Para otros alojamientos, `npm run build` genera dist y omite los enlaces absolutos si no se ha confirmado un dominio. Solo una futura compilación institucional o de prelanzamiento con origen HTTPS aprobado e indexable activado producirá sitemap y enlaces absolutos para indexación. Las políticas en borrador permanecen fuera del mapa. La demo y live bloqueado nunca son indexables.
+**GitHub Pages publica automáticamente la raíz de main en [jennerfeijoo.github.io/yumana/](https://jennerfeijoo.github.io/yumana/).** Para actualizar la versión informativa, edita las fuentes, ejecuta `npm run check` y luego `npm run build:pages`. Revisa y versiona también los HTML, app.js, style.css y robots.txt generados en la raíz. El sitio reutiliza assets/ y excluye las fuentes y el panel mediante _config.yml. No edites a mano la instantánea. El comando de Pages genera el modo institucional, sin precios, formularios ni carrito y con noindex. Se detiene si quedan páginas HTML antiguas sin revisar en la raíz. Usa la URL de Pages en los metadatos de esta copia. Para otros alojamientos, `npm run build` genera dist y omite los enlaces absolutos si no se ha confirmado un dominio. Solo una futura compilación institucional o de prelanzamiento con origen HTTPS aprobado e indexable activado producirá sitemap y enlaces absolutos para indexación. Las políticas en borrador permanecen fuera del mapa. La demo y live bloqueado nunca son indexables.
 
 ## Revisión
 

@@ -25,7 +25,7 @@ export function guidePage(g) {
     </div></div>
     <div class="wrap narrow reading">
       ${g.alert ? `<aside class="urgent"><strong>Cuándo actuar de inmediato</strong><p>${e(g.alert)}</p></aside>` : ''}
-      <p class="byline">Guía de Yumana · Información general, sin revisión clínica. No sustituye una consulta.</p>
+      <p class="byline">Guía de Yumana · Información general pendiente de revisión clínica. No sustituye una consulta.</p>
       ${g.sections.map(([t, p]) => `<h2>${e(t)}</h2><p>${e(p)}</p>`).join('')}
       <aside class="practice"><img src="assets/${pattern}.webp" alt="" width="100" height="99"><div><strong>Para llevar contigo</strong><p>${e(g.action)}</p></div></aside>
       <h2>Fuentes</h2><p class="byline">Consultadas el <time datetime="${checked}">${date}</time></p>
@@ -67,7 +67,7 @@ function library() {
     <div><small>${e(topics[g.topic][0])}</small><h3>${e(g.title)}</h3></div></a>`,
      )
      .join('')}</div>
-   <div class="noResults" hidden><h3>No encontramos una guía con esos términos.</h3><p>Prueba con «sueño», «ITS» o «placer».</p><button class="link" type="button" data-clear>Ver todas las guías ${icon('arrow')}</button></div>
+   <div class="noResults" hidden><h3>No encontramos una guía con esos términos.</h3><p>Prueba con «sueño», «ITS» o «placer». Si necesitas orientación personal, <a href="#ayuda">consulta las opciones de atención en Ecuador</a>.</p><button class="link" type="button" data-clear>Ver todas las guías ${icon('arrow')}</button></div>
    <p class="editorNote">Información general con fuentes de consulta. No sustituye la atención de un profesional de salud.</p>
   </section>`;
 }
@@ -75,7 +75,7 @@ function library() {
 function help() {
   return `<section id="ayuda" class="support"><div class="wrap duo"><div><span class="kicker">Atención en Ecuador</span>
  <h2>¿Buscas una consulta?</h2></div><div>
- <p>Para pedir una cita en un centro de salud del Ministerio de Salud Pública, llama al <a href="tel:171">171</a>, opción 1. Puedes solicitar medicina general, obstetricia o psicología, entre otros servicios.</p>
+ <p>Para una consulta sin urgencia en un centro de salud del Ministerio de Salud Pública, llama al <a href="tel:171">171</a>, opción 1. Puedes solicitar medicina general, obstetricia o psicología, entre otros servicios.</p>
  <p>En una emergencia, llama al <a href="tel:911">911</a>. ${external('urgencias', 'Información del ECU 911')}</p>
  <p>${external('citas', 'Ver opciones de cita en el MSP')}</p></div></div></section>`;
 }

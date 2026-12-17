@@ -77,6 +77,43 @@ export const policies = {
     ],
   ],
 };
+// La edición informativa no incluye el simulador ni sus condiciones.
+export const publicPolicies = {
+  terminos: [
+    'Términos de uso',
+    [
+      [
+        'Alcance del sitio',
+        'Yumana ofrece información general sobre salud y sexualidad. Las guías identifican sus fuentes y la fecha de consulta. Están pendientes de revisión clínica y no sirven para diagnosticar ni indicar un tratamiento.',
+      ],
+      [
+        'Atención de salud',
+        'Si necesitas orientación personal, contacta con un centro de salud. Ante una emergencia en Ecuador, llama al 911.',
+      ],
+      [
+        'Producto',
+        'El envase es conceptual. La fórmula y las indicaciones definitivas están por confirmar. El sitio no acepta pedidos, pagos ni reservas.',
+      ],
+    ],
+  ],
+  privacidad: [
+    'Política de privacidad',
+    [
+      [
+        'Lectura y búsqueda',
+        'No necesitas una cuenta para leer. Las palabras que escribes en el buscador filtran las guías en tu dispositivo. No se envían a Yumana, no se agregan a la dirección de la página y el sitio no las guarda.',
+      ],
+      [
+        'Navegación',
+        'Este sitio no usa herramientas de publicidad ni de análisis de visitas. Tu navegador puede conservar el historial de páginas y el servicio de alojamiento puede procesar datos técnicos de tu visita.',
+      ],
+      [
+        'Enlaces externos',
+        'Al abrir una fuente o un recurso de atención sales de Yumana. El sitio de destino aplica sus propias condiciones de privacidad.',
+      ],
+    ],
+  ],
+};
 export const articles = [
   {
     slug: 'paisaje',
@@ -131,6 +168,6 @@ export const faq = [
   ],
   [
     '¿Dónde puedo comprar el gel?',
-    'La venta todavía no está habilitada. La ficha presenta el concepto del producto. Los importes y pedidos que aparecen en la demostración son ficticios.',
+    'La venta todavía no está habilitada. El envase es una propuesta de diseño. Aún no se han confirmado la composición final, el precio ni los puntos de venta.',
   ],
 ];

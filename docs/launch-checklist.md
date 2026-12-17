@@ -6,7 +6,8 @@ GitHub Pages sirve el piloto público sin ventas. Esta lista se refiere a la ape
 
 - [ ] Verificar fuentes, contactos del MSP y ECU 911, criterios de urgencia y enlaces. Asignar responsable clínico, autoría, fecha de revisión y canal de correcciones.
 - [ ] Probar lectura y comprensión en dispositivos reales con personas adultas y tareas ficticias. Mantener la búsqueda local sin historiales de consultas ni vínculos con compras.
-- [ ] Separar difusión editorial de apertura comercial. Usar la versión institucional sin formularios de prueba para una futura publicación informativa aprobada.
+- [x] Separar la web informativa del simulador de desarrollo. Pages genera la edición institucional sin formularios de prueba.
+- [ ] Aprobar las guías y la identidad editorial antes de solicitar indexación y difundir la web.
 
 ## Producto y marca
 
